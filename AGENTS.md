@@ -135,7 +135,7 @@ This is the contract between agents. An agent must not start until its required 
 6. **File-first outputs.** Every deliverable must be saved to its defined path. Do not leave important work only in chat.
 7. **Deterministic naming.** Use the naming conventions in Section 3 so other agents can locate files.
 8. **Zero duplicates, no phantom sends.** No prospect enters `leads_tracker.csv` without the 3-point deduplication check, no Gmail draft is created without the Gmail deduplication check, and no lead is marked `Sent` until the email is confirmed in Gmail's `Sent` folder. See Section 5.8 — this rule overrides any conflicting instruction in a prompt file.
-9. **Rotate the market, then adapt to it.** A `Run daily` without a niche and location must pick its target from Section 5.9 and may not repeat the previous run's `Niche + City` pair. Once the market is chosen, currency, language, tone and first-touch channel follow Rule 3 of that section — Indian pricing and WhatsApp-first habits never leak into a US/UK/UAE/EU/AU/CA/SG draft, and vice versa.
+9. **Rotate freely, then adapt to it.** A `Run daily` without an industry and location must pick its target from Section 5.9 — any industry, any country, never the previous run's `Industry + City/Country` pair, never a fixed list. Outreach is **English everywhere**; pricing is **INR for India and USD for every other country**. Indian pricing and WhatsApp-first habits never leak into a US/UK/UAE/EU/AU/CA/SG draft, and vice versa.
 
 ---
 
@@ -173,15 +173,15 @@ These rules are mandatory when running this repo in Arena.ai Agent Mode.
 
 ### 5.6 Recommended execution sequences
 
-**A. New lead generation sprint (Sales)**
-1. `01_ceo_ops.md` (define niche/city/offer)  
+**A. New lead generation sprint (Sales)** — this is the manual version of `Run daily` (§5.7 + §5.9)
+1. `01_ceo_ops.md` (define industry + city/country + offer; read the tracker first so the combination is not a repeat)  
 2. `04_lead_scout.md` (research + update leads_tracker.csv)  
 3. `05_sales_closer.md` (draft outreach)  
 4. `03_brand_qa.md` (QA outreach tone/claims)  
 5. `02_project_manager.md` (log status/next follow-ups)
 
-**B. New client onboarding (Delivery)**
-1. `01_ceo_ops.md`  
+**B. New client onboarding (Delivery)** — this is the manual version of `Run fulfillment` (§5.10)
+1. `01_ceo_ops.md` (confirm tier, billing country → INR or USD)  
 2. `07_account_strategist.md` (brand bible + 30-day plan)  
 3. `08_seo_web.md` and/or `09_paid_ads.md` and/or `10_creative_factory.md`  
 4. `03_brand_qa.md` (mandatory)  
@@ -195,9 +195,9 @@ These rules are mandatory when running this repo in Arena.ai Agent Mode.
 
 ### 5.7 "Run Daily" Command Protocol (permanent)
 
-**Trigger:** When the user types `Run daily`, `Run daily [Niche] in [Location]`, or `Run daily in [Location]`, execute this full Sales Department pipeline in **one single run, without asking for confirmation**.
+**Trigger:** When the user types `Run daily`, `Run daily in [Location]`, `Run daily [Industry] in [Location]`, or `Run daily [Count] [Industry] in [Location]` (e.g. `Run daily 10 law firms in Toronto`), execute this full Sales Department pipeline in **one single run, without asking for confirmation**. The default is **10 new leads per run**; a stated count always wins.
 
-**Defaults (if niche/location not specified):** **do not fall back to Bengaluru.** Choose the niche and market with the **Global Autonomous Rotation Protocol (Section 5.9)** — a fresh, high-value industry in a major global hub that does **not** repeat the previous run's `Niche + City` pair. Typing `Run daily [Niche] in [Location]` is a **manual override** that replaces the rotation for that run (Section 5.9, Rule 4); everything else in this protocol still applies. Use today’s date as `YYYY-MM-DD`.
+**Defaults (if industry/location not specified):** **do not fall back to Bengaluru, and do not work from a fixed niche or country list.** Research the tracker first, then choose **any industry and any city/country in the world** under the **Global Autonomous Rotation Protocol (Section 5.9)** — never repeating the previous run's `Industry + City/Country` pair. All outreach is **English**; pricing is **INR for India, USD everywhere else**. Typing `Run daily [Count] [Industry] in [Location]` is a **manual override** that replaces the rotation for that run (Section 5.9, Rule 4); everything else in this protocol still applies. Use today’s date as `YYYY-MM-DD`.
 
 **Required inputs:** `AGENTS.md`, `00_company_os/prompts/04_lead_scout.md`, `00_company_os/prompts/05_sales_closer.md`, `00_company_os/prompts/03_brand_qa.md`, `00_company_os/packages_pricing.md`, `00_company_os/project_status.md` (its `Run Log` drives the §5.9 rotation read), `01_sales_pipeline/leads_tracker.csv`, `01_sales_pipeline/outreach_drafts/`, connected Gmail (**Inbox, Sent, Drafts and Scheduled**) via Arena.ai/native integrations.
 
@@ -209,15 +209,15 @@ These rules are mandatory when running this repo in Arena.ai Agent Mode.
    - Run the **Gmail deduplication check (Section 5.8, Rule 2)** for the recipient address and business name first. If an active draft or scheduled email already exists, reuse it — do not create a second draft.
    - Create a Gmail draft for the next follow-up (Follow-Up 1 or Follow-Up 2) using the existing outreach draft in `01_sales_pipeline/outreach_drafts/` (or generate the next follow-up if missing).
    - Update `leads_tracker.csv`: advance status (`Sent` -> `Follow-Up 1`, or `Follow-Up 1` -> `Follow-Up 2`), set next `Next_Followup_Date` (**+3 days after the Follow-Up 1 send**, **+5 days after the Follow-Up 2 send**; close the lead `Lost` / `Not a Fit` after Follow-Up 2 with no reply), and log the action if a Notes column exists (otherwise keep the row consistent). Date arithmetic only starts once the email is confirmed in Gmail `Sent` — never from a draft.
-3. **Scout 5 new leads.** Use **native web search/browse** to find 5 new businesses in the requested niche/location — or, when the command carried no override, in the `Niche` + market pair selected by **Section 5.9** — that have website/SEO leaks (missing local SEO/schema, weak mobile/CTA, no tracking/Meta Pixel, thin service pages, poor GBP activity, no clear funnel). Do **not** use Python for network requests. Record evidence/URLs in the outreach draft/research notes.
-   - **Deduplicate before you draft.** Every candidate must pass the **3-point check (Section 5.8, Rule 1)** — normalized root domain, last-10-digit phone, fuzzy business name + city — against all existing rows regardless of status. A match is skipped immediately and replaced with a different business; the skipped candidate, the matched `Lead_ID` and the matched point go into the research note. Five leads means five *unique* leads, not five attempts.
-4. **Create new outreach & Gmail drafts.** For each of the 5 new leads:
+3. **Scout the leads — 10 by default, or the count the user gave.** Use **native web search/browse** to find that many new businesses in the requested industry/location — or, when the command carried no override, in the industry + market pair selected by **Section 5.9** — that have website/SEO leaks (missing local SEO/schema, weak mobile/CTA, no tracking/Meta Pixel, thin service pages, poor GBP activity, no clear funnel). Do **not** use Python for network requests. Record evidence/URLs in the outreach draft/research notes.
+   - **Deduplicate before you draft.** Every candidate must pass the **3-point check (Section 5.8, Rule 1)** — normalized root domain, last-10-digit phone, fuzzy business name + city — against all existing rows regardless of status. A match is skipped immediately and replaced with a different business; the skipped candidate, the matched `Lead_ID` and the matched point go into the research note. Ten leads means ten *unique* leads, not ten attempts — and the same holds for any count the user requested.
+4. **Create new outreach & Gmail drafts.** For each of the new leads (10 unless a count was given):
    - Append to `01_sales_pipeline/leads_tracker.csv` with next `LEAD-###` IDs, concrete Top 3 Revenue Leaks, `Outreach_Status=New` then `Drafted` (or `Sent` only once the email is confirmed in Gmail `Sent`; drafting = not sent), and leave `Next_Followup_Date` empty until a real send. Write `Niche` as the vertical and `City` as `City, Country` for any non-Indian market (e.g. `Austin, USA`); existing single-city rows such as `Bengaluru` are read as India and are never rewritten.
    - Save full outreach file to `01_sales_pipeline/outreach_drafts/<Lead_ID>_<business_slug>.md` (WhatsApp, cold email, LinkedIn, Follow-Up 1, Follow-Up 2, discovery-call objection script).
    - Run `03_brand_qa.md` checks on the outreach (no guarantees, no fabricated claims, personalized, clear CTA, opt-out line). Record QA result in the draft's `## QA Review` section.
-   - Create a **ready-to-send Gmail draft** in the connected Gmail account for all 5 new leads (email subject/body from the draft). Do not auto-send. **Run the Gmail deduplication check (Section 5.8, Rule 2) for each recipient first** — search `Drafts`, `Scheduled` and `Sent` by email address and business name — and skip any lead that already has an active draft or scheduled email.
+   - Create a **ready-to-send Gmail draft** in the connected Gmail account for every new lead that publishes an email address (subject/body from the draft, in English, priced in the client's currency). Do not auto-send. **Run the Gmail deduplication check (Section 5.8, Rule 2) for each recipient first** — search `Drafts`, `Scheduled` and `Sent` by email address and business name — and skip any lead that already has an active draft or scheduled email.
    - Close the run by checking the lead/draft/no-match counts against the tracker so no row exists without either a draft or a documented reason.
-5. **Commit & summarize.** Commit all updates to GitHub (clear commit message, e.g., `Run daily: sales pipeline updates YYYY-MM-DD`) and give the user a short bulleted summary of: **(a)** who replied, **(b)** how many follow-up drafts are waiting in Gmail, and **(c)** the 5 new leads drafted today.
+5. **Commit & summarize.** Commit all updates to GitHub (clear commit message, e.g., `Run daily: sales pipeline updates YYYY-MM-DD`) and give the user a short bulleted summary of: **(a)** who replied, **(b)** how many follow-up drafts are waiting in Gmail, and **(c)** the new leads drafted today (10 by default, or the requested count).
 
 **Safety/compliance for Run Daily:**
 - Never auto-send emails/messages; create drafts only unless the user explicitly asks to send.
@@ -234,7 +234,7 @@ This protocol applies to **every** sales run — `Run daily`, a manual sales spr
 
 #### Rule 1 — 3-point lead deduplication (before any row is logged)
 
-Before appending a prospect to `01_sales_pipeline/leads_tracker.csv`, compare it with **every existing row** — including `Drafted`, `Sent`, `Follow-Up 1`, `Follow-Up 2`, `Replied`, `Proposal Sent`, `Won`, `Lost` and `Not a Fit` — on all three points:
+Before appending a prospect to `01_sales_pipeline/leads_tracker.csv`, compare it with **every existing row** — including `New`, `Drafted`, **`Scheduled`** (a draft or send-later copy exists but nothing is in Gmail `Sent`), `Sent`, `Follow-Up 1`, `Follow-Up 2`, `Contacted`, `Replied`, `Proposal Sent`, `Won`, `Lost`, `Not a Fit` and **`Closed`** (any terminal status) — on all three points:
 
 | # | Check | Normalisation | Duplicate when |
 |---|---|---|---|
@@ -242,7 +242,7 @@ Before appending a prospect to `01_sales_pipeline/leads_tracker.csv`, compare it
 | b | **Phone number** | strip every non-digit character, then keep only the **last 10 digits** (drops `+91`, leading `0`, spaces, dashes, brackets) | the resulting 10-digit strings are equal |
 | c | **Business name + city** | lowercase; strip punctuation and extra whitespace; drop legal noise (`the`, `and`, `&`, `pvt`, `pvt ltd`, `private limited`, `llp`, `inc`) **and generic category words** (`dr`, `doctor`, `clinic`, `hospital`, `skin`, `hair`, `dental`, `care`, `centre`, `center`, `advanced`, `aesthetics`, `cosmetic`, `cosmetology`, `health`, `wellness`, `spa`, `beauty`, `laser`, plus the city name itself); match city case-insensitively | **same city** and either ≥ 2 overlapping *significant* tokens remain after that cleaning, or cleaned-name similarity ≥ **0.85** (e.g. `difflib.SequenceMatcher`) |
 
-- **If any one point matches, the prospect is a duplicate.** Skip it immediately and scout a different business. Do not "add one more row anyway", and do not lower the bar to reach the requested five.
+- **If any one point matches, the prospect is a duplicate.** Skip it immediately and scout a different business. Do not "add one more row anyway", and do not lower the bar to reach the requested count (10 by default).
 - **Status is irrelevant.** A `Lost` clinic from six months ago still blocks the same domain, phone number and name+city.
 - **Record the evidence.** In the research note, log: candidate → matched `Lead_ID` → which point matched (a/b/c) → action (`skipped`, replaced by X). This is the audit trail proving the check ran.
 - **Never mutate history to make room.** Do not delete, merge, renumber or overwrite an existing row, and never reuse a `LEAD-###` ID.
@@ -282,94 +282,109 @@ Before creating a cold-email, follow-up or reply draft, search the connected Gma
 
 ---
 
-### 5.9 Global Autonomous Rotation Protocol (permanent)
+### 5.9 Global Autonomous Rotation Protocol (permanent, unrestricted)
 
-Applies whenever `Run daily` is typed **without** a niche and location. It decides *who* the Sales Department targets and *how* the outreach is priced and toned for that market. It never relaxes Section 5.8 — the 3-point lead dedup, the Gmail dedup and the draft-is-not-a-send rules run in full on every rotation run. Section 5.9 overrides the older "default to Bengaluru" wording wherever it still appears.
+Applies whenever `Run daily` is typed **without** an industry and location. It decides *who* the Sales Department targets, in *which* country, in *what* currency, and prescribes that every word of outreach is English. It never relaxes Section 5.8 — the 3-point lead dedup, the Gmail dedup and the draft-is-not-a-send rules run in full on every run. Section 5.9 supersedes any older "default to Bengaluru", fixed-niche-pool or fixed-country-pool wording anywhere in this repo.
 
-#### Rule 1 — Read past coverage before choosing anything
+#### Rule 1 — Read the history before choosing anything
 
-1. **Primary source:** the `Run Log` in `00_company_os/project_status.md` — it records the `Niche/City` pair of every previous run, which is the only place the *batch* grouping is preserved.
-2. **Secondary source:** `01_sales_pipeline/leads_tracker.csv` — the highest `LEAD-###` rows are the most recent batch; read their `Niche` and `City` columns. Treat a `City` with no country (e.g. `Bengaluru`) as India.
-3. Build the coverage picture before scouting: **last pair used**, **niches used in the last 5 runs**, **countries used in the last 5 runs**, and **vertical → last-used date** across the whole tracker.
-4. Write that one-paragraph coverage read at the top of the run's research note. If the history is unreadable (missing rows, ambiguous batches), say so and fall back to the rotation matrix in Rule 2 rather than re-using the safest-looking vertical.
+1. **Primary source:** `01_sales_pipeline/leads_tracker.csv` — the highest `LEAD-###` rows are the most recent batch; read their `Niche` and `City` columns.
+2. **Secondary source:** the `Run Log` in `00_company_os/project_status.md`, which records the niche/industry and market of every previous run (the only place batch grouping and manual overrides survive).
+3. Build the coverage picture before scouting anything: **industry + city/country of the last run**, **industries used in the last 5 runs**, **countries used in the last 5 runs**, and **industry → last-used date** across the whole tracker.
+4. Write that coverage read at the top of the run's research note. If the history is unreadable, say so explicitly and still choose a combination that is clearly not a repeat.
 
-#### Rule 2 — Pick a fresh global market every run
+#### Rule 2 — Pick any fresh combination in the world (no fixed lists, no limits)
 
-**Hard constraints (a violation invalidates the run):**
-- The exact same `Niche + City` pair may **never** be used back-to-back.
-- The same **niche** may not be used in two consecutive runs; the same **country** may not appear in three consecutive runs.
-- Over any rolling 5 runs: at least **3 different countries** and at least **4 different verticals**.
-- A vertical already covered in the tracker may return, but only in a **different market** and only after at least one rotation cycle has passed.
+**There are no geographic or industry limits.** On every `Run daily` you may research **any commercial industry or business type** — local services, clinics and healthcare practices, B2B services, SaaS and software, e-commerce/DTC, trades and contractors, real estate, hospitality, manufacturing, logistics, professional services, education, finance, creative, industrial suppliers, and anything else that sells to someone — in **any city, region or country in the world**. The examples below are starting points for inspiration, **never an allow-list, and never a cap**:
 
-**Vertical pool (broad global LTV industries — extend, never shrink):**
+| Illustrative industries (extend freely) | Illustrative markets (extend freely) |
+|---|---|
+| B2B SaaS · law firms · real estate agencies · dental & cosmetic clinics · plastic surgery & MedSpas · remodeling, roofing & solar contractors · interior design & fit-out · accounting & wealth management · logistics/freight · light manufacturing & industrial supply · e-commerce/DTC · boutique hotels & resorts · coaching/EdTech · recruitment · veterinary · dental labs · architecture · event venues · SaaS resellers · B2B distributors · fitness studios · private schools · auto dealers & service centres · construction suppliers · IT managed services | India (any city) · USA (any metro) · UK · Ireland · Canada · UAE · Saudi Arabia · Qatar · Australia · New Zealand · Singapore · Malaysia · Hong Kong · Japan · South Korea · Germany · Netherlands · France · Spain · Italy · Nordics · Poland · Czechia · Turkey · Israel · South Africa · Kenya · Nigeria · Egypt · Brazil · Mexico · Chile · Argentina · Colombia · Vietnam · Thailand · Indonesia · Philippines · and every other market a real business can be found in |
 
-| # | Vertical | Typical high-value buyer | Natural offer fit |
-|---|---|---|---|
-| 1 | B2B SaaS / vertical software | Founders, heads of growth | Full-Stack Scale, Custom Enterprise |
-| 2 | Law firms (corporate, immigration, family, conveyancing) | Managing partners | Full-Stack Scale, Custom Enterprise |
-| 3 | Real estate agencies & developer sales teams | Broker-owners, sales directors | Full-Stack Scale / Custom Enterprise |
-| 4 | Cosmetic & dental clinics | Practice owners | Starter Growth |
-| 5 | Plastic surgery & MedSpas | Clinic owners, medical directors | Full-Stack Scale |
-| 6 | Home remodeling, roofing & solar contractors | Owner-operators | Starter Growth / Full-Stack Scale |
-| 7 | Interior design & turnkey fit-out studios | Studio founders | Starter Growth / Full-Stack Scale |
-| 8 | Accounting, bookkeeping & wealth management | Partners, RIAs, tax firms | Full-Stack Scale |
-| 9 | Logistics, freight & light manufacturing | MDs, ops directors | Custom Enterprise |
-| 10 | E-commerce / DTC brands | Founders, e-commerce leads | Full-Stack Scale |
-| 11 | Hospitality — boutique hotels, resorts, serviced stays | Owners, GMs | Full-Stack Scale |
-| 12 | Coaching, EdTech & professional training | Founders, admissions heads | Starter Growth / Full-Stack Scale |
+**Hard stops (a violation invalidates the run):**
+- Never repeat the exact **Industry + City/Country** pair from the **immediately preceding run**.
+- Do not re-use an **Industry + City/Country** pair that appears in the **last 5 runs**.
+- Do not re-open an industry that is already in the tracker in the same market; a returning industry must come with a **different market**, and a returning market with a **different industry**.
+- Target **10 new leads per run** by default (or the count in a manual override).
 
-**Hub pool (major global business hubs):**
+**Exclusions are legal and platform-based only.** Skip a prospect only when the business itself cannot lawfully or practically buy the service (e.g. prohibited ad categories such as unlicensed gambling/crypto schemes, adult content, weapons, tobacco, or anything requiring a licence the client does not hold). Log the skip and replace it. "Too far away", "not a market we know", "unusual industry" or "unfamiliar country" are **not** valid reasons to skip — research it instead.
 
-| Market | Hubs | Currency | Language | First-touch channel | Compliance note |
-|---|---|---|---|---|---|
-| India | Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Ahmedabad | INR | English (Hinglish only if the business itself uses it) | WhatsApp + email | 18% GST on Indian invoices; one-to-one WhatsApp only, no bulk blasts |
-| USA | Austin, Miami, Dallas, Atlanta, Chicago, NYC metro, LA, Phoenix | USD | English | Email + LinkedIn | CAN-SPAM: honest subject, real postal address, working opt-out. Avoid cold WhatsApp/SMS (TCPA) |
-| UK | London, Manchester, Birmingham, Leeds, Glasgow | GBP | English | Email + LinkedIn | UK GDPR + PECR; corporate subscribers only for B2B email; identify yourself and offer opt-out |
-| UAE | Dubai, Abu Dhabi, Sharjah | AED | English (optional Arabic greeting only with a native QA review) | Email + WhatsApp | Fri–Sat weekend; avoid religious-calendar hard-sell; keep opt-out explicit |
-| Australia | Sydney, Melbourne, Brisbane, Perth | AUD | English | Email | Spam Act: inferred consent only, functional unsubscribe |
-| Canada | Toronto, Vancouver, Calgary, Montreal | CAD | English (Quebec French only with a native QA review) | Email + LinkedIn | CASL is stricter: document the consent basis or use LinkedIn / website forms instead of cold email; if no basis exists, mark `[CONFIRM]` and do not send |
-| Singapore | Singapore | SGD | English | Email + LinkedIn | PDPA: identify purpose, honour withdrawal promptly |
-| Europe (English-first hubs) | Dublin, Amsterdam, Berlin, Stockholm | EUR | English for B2B only; no machine translation | Email + LinkedIn | GDPR legitimate-interest basis, identity + opt-out in every message, no scraped personal data |
+**Selection order (deterministic, so two runs from the same history reach the same pair):**
+1. Drop anything blocked by the hard stops above.
+2. Prefer combinations that have **never appeared** in the tracker or Run Log.
+3. Among the remainder rank by **oldest industry last-used date**, then **fewest recent runs**, then the **country with the fewest tracked leads**.
+4. Final tie-break: the industry listed earlier in the table above, then the market listed earlier. No randomness, no "favourite" niche, no comfort zone.
+5. Replacement leads after a duplicate (Section 5.8 Rule 1) must stay inside the **same industry and market** — quietly switching to an easier country to fill the quota is a protocol violation.
 
-**Selection order (deterministic — no randomness, so the run is reproducible and auditable):**
-1. Drop every pair blocked by the hard constraints above.
-2. Drop vertical × market combinations where the first-touch channel or the language would break a compliance rule (e.g. Canada cold email without a documented consent basis).
-3. Among the remainder, rank by **oldest vertical last-used date** first, then **fewest appearances in the last 5 runs**, then **market under-representation** (country with the fewest runs wins).
-4. **Break any remaining tie without inventing a preference:** the country with the fewest leads in the tracker wins, then the vertical with the lower pool number (Rule 2 table, #1 first), then the hub that appears earliest in its market row. Two agents following this order must reach the same pair from the same tracker — if they do not, the history was read incorrectly.
-5. Pick the top pair. If duplicates later force replacements (Section 5.8 Rule 1), replacement leads must stay inside the **same vertical and market** — swapping to a different country to find easier prospects is a protocol violation.
-6. Record the decision in the research note and in `project_status.md`: *pair chosen → what was rejected for recency → which rule slot it fills*.
+#### Rule 3 — English-only messaging, dual-currency pricing
 
-#### Rule 3 — Adapt currency, language and tone to the market
+**Language: English only, everywhere.** Every email, subject line, WhatsApp message, LinkedIn connection note and DM, follow-up, proposal, SOW, invoice line and creative caption is written in **clear, professional English**, regardless of the target country. Localisation is limited to spelling conventions, currency, date format, units and register — never a different language. Do **not** machine-translate, do not mix languages, and do not send a native-language version "because the market is not English-speaking".
 
-`00_company_os/packages_pricing.md` stays the single source of truth for tier **contents**, the INR list prices and the USD anchors (Starter Growth $249, Full-Stack Scale $599, Custom Enterprise from $1,599). For non-Indian markets, quote the local currency version of the same tier — never the INR figure:
+**Currency: India in INR, everyone else in USD** (`00_company_os/packages_pricing.md` is the single source of truth):
 
-| Tier | INR (India) | USD (USA) | GBP (UK) | AED (UAE) | AUD (Australia) | CAD (Canada) | SGD (Singapore) | EUR (Ireland / EU) |
-|---|---|---|---|---|---|---|---|---|
-| Starter Growth | ₹18,000 | $249 | £199 | AED 899 | A$379 | C$339 | S$329 | €229 |
-| Full-Stack Scale | ₹45,000 | $599 | £479 | AED 2,199 | A$899 | C$819 | S$799 | €559 |
-| Custom Enterprise (from) | ₹1,20,000 | $1,599 | £1,299 | AED 5,899 | A$2,399 | C$2,199 | S$2,149 | €1,499 |
+| Tier | India (INR) | International (USD) |
+|---|---|---|
+| Starter Growth | ₹12,000/mo | $350/mo |
+| Full-Stack Scale | ₹25,000/mo | $750/mo |
+| Custom Enterprise (from) | ₹45,000/mo | $1,500/mo |
 
-- These non-INR figures are **indicative starting points** (set 2026-12-26). Confirm the current rate before a figure appears in a proposal or a call; never present them as exact FX or as a discount.
-- **One currency per outreach.** No `₹` in a USA/UK/UAE/Australia/Canada/Singapore/EU draft, no `$`/`£`/`AED` in an Indian draft. No "lakhs/crores" outside India; no "GST" outside India (say "taxes as applicable" or omit).
-- **Tone:** India = warmer, WhatsApp-led, price-transparent in ₹; USA/Canada/Australia = direct and outcome-first, one idea per sentence, no throat-clearing; UK = understated and specific, no hype adjectives; UAE = formal but warm, relationship-first; Singapore = concise and data-led. Everyone gets the same three concrete, verifiable leaks — the register changes, the evidence does not.
-- **Send window:** record the recommended recipient-local send window in the draft header (e.g. "09:30–11:30 recipient local / 19:30–21:30 IST"). Drafts are still only drafts.
-- **No unverified translation.** If the market's working language is not English and no native review is available, either send a clearly-English B2B version or choose a different hub. Machine-translated outreach is not allowed.
-- **Tier calibration:** in higher-cost markets the same tier reads as a smaller commitment, so prefer Full-Stack Scale or Custom Enterprise for law firms, wealth management, logistics and B2B SaaS; reserve Starter Growth for single-location local services (clinics, remodelers, small studios).
-- Keep the standard sign-off (`Best Regards,` / `Vamsi` / `Smart Pursuit` / `7095024220`) in every market; the phone number stays in its Indian format.
+- One currency per outreach, proposal, SOW and invoice. No `₹` in an international draft, no `$` in an Indian draft, no lakhs/crores outside India, no GST outside India (say "plus local taxes as applicable").
+- Indian clients: add **18% GST**. International clients: no Indian GST; local taxes/withholding are the client's responsibility.
+- Never interpolate a price between the two columns, and never present an FX conversion.
 
-#### Rule 4 — Manual override always wins
+**Tone and register adapt; the language does not.** India — warm, WhatsApp-led, price-transparent in ₹. USA/Canada/Australia — direct, outcome-first, one idea per sentence. UK/Ireland — understated and specific, no hype adjectives. UAE/Gulf — formal but warm, relationship-first, noting the Fri–Sat weekend. Singapore/APAC — concise and data-led. Europe — precise, process-led. Same three verified leaks in every market; only the register changes.
 
-- `Run daily [Niche] in [Location]` (or `Run daily in [Location]`) replaces the rotation for that run entirely: use exactly what the user asked for, in that market.
-- An override still runs **every** Section 5.8 check, the `03_brand_qa.md` gate, and the currency/language adaptation rules above.
-- If the override repeats the previous run's `Niche + City` pair, run it as asked but flag the repetition once in the summary — the user's explicit instruction outranks the rotation, not the truthfulness.
-- Log the override in `project_status.md` (`Trigger: manual override — <niche> in <location>`) so the next automatic run's Rule 1 read is still accurate.
+**Send compliance is per-market but never a reason to skip a country** — apply the local sending rules to whatever market you chose: CAN-SPAM (USA: honest subject, real postal address, working opt-out, no cold SMS/WhatsApp under TCPA), UK GDPR + PECR (corporate subscribers only), CASL (Canada: document the consent basis, prefer LinkedIn/website forms where none exists — mark `[CONFIRM]` in the draft), Spam Act (Australia), PDPA (Singapore), GDPR legitimate interest (EU), one-to-one WhatsApp only in India. Record the basis used in the draft header.
+
+**Send window:** record the recommended recipient-local send window in the draft header, with the IST equivalent. Drafts remain drafts.
+
+#### Rule 4 — Manual override wins (count, industry, location)
+
+- **Forms accepted:** `Run daily`, `Run daily in [Location]`, `Run daily [Industry] in [Location]`, `Run daily [Count] [Industry] in [Location]` — e.g. `Run daily 10 law firms in Toronto`, `Run daily 10 dental clinics in Bengaluru`, `Run daily 25 SaaS companies in Berlin`.
+- When the user specifies a count, industry or location, **use exactly what was asked**. The rotation stands down for that run.
+- **Default count is 10 leads per run** whenever no count is given — automatically or on override.
+- An override still runs **every** Section 5.8 check, the `03_brand_qa.md` gate, the English-only rule and the dual-currency rule.
+- If the override repeats the previous run's pair, run it as asked and note the repetition once in the summary — the user's instruction outranks the rotation, not the truthfulness.
+- Log overrides in `project_status.md` as `Trigger: manual override — <count> <industry> in <location>` so the next automatic run's Rule 1 read stays accurate.
+- If an override's count is very large (25+), still deliver it in one run by batching the research, and state the batch plan in the summary rather than silently trimming the list.
 
 #### Rule 5 — Audit trail and handoff
 
-- `project_status.md` `Run Log` gains one row per run with the chosen **niche + market**, the **currency** used, and the **rotation slot** it fills.
-- The research note for the batch opens with: coverage read (last pair, last 5 niches/countries), the pair chosen and why, the pairs rejected for recency, and the currency/tier mapping applied.
-- Each outreach draft header records: `Market/Country`, `Currency`, `Language`, `Send window`, and `Local compliance basis`.
-- If Gmail or web research is unavailable, still pick and log the rotation slot, complete the file-based steps, and report the blocker — an incomplete run is better than a repeated market.
+- `project_status.md` `Run Log` gains one row per run: industry + market, lead count, currency used, and the rotation slot it fills (or `manual override`).
+- The batch research note opens with: coverage read (last pair, last 5 industries/countries), the pair chosen and why, the pairs rejected as recent, and the currency/tier mapping applied.
+- Each outreach draft header records: `Market/Country`, `Currency`, `Language: English`, `Send window`, and `Local compliance basis`.
+- If Gmail or web research is unavailable, still pick and log the rotation slot, complete the file-based steps, and report the blocker — an incomplete run beats a repeated market.
+
+---
+
+### 5.10 "Run fulfillment [Client_Name]" Command Protocol (permanent)
+
+**Trigger:** the user types `Run fulfillment <Client_Name>` with raw onboarding notes, goals, or nothing but the name. Execute the whole workflow in **one run, without asking for confirmation**, using what is known and marking the rest `TBD` / `[CONFIRM: …]`.
+
+**Inputs:** `AGENTS.md`, prompts `07_account_strategist.md`, `08_seo_web.md`, `09_paid_ads.md`, `10_creative_factory.md`, `03_brand_qa.md`, `00_company_os/packages_pricing.md`, `03_clients/_template_client/`, `02_templates/carousel_generator.py`, plus any onboarding notes, signed proposal (`01_sales_pipeline/proposals/`) or tracker row for that client.
+
+**Pipeline (in order, one run):**
+1. **Normalise the client slug.** Lowercase, spaces → hyphens, punctuation stripped (`D'LIFE Interiors` → `dlife-interiors`). Confirm the tier: the sold package if a proposal exists, otherwise the tier implied by the client's size, with the reason recorded.
+2. **Create or open the client workspace.** If `03_clients/<client_slug>/` does not exist, copy the full structure from `03_clients/_template_client/` (including `assets/`). If it already exists, **do not overwrite it blindly** — read the current files, bump the version, and update in place; never delete an existing deliverable.
+3. **Run `07_account_strategist.md`** → populate `01_brand_bible.md` (business snapshot, ICP, voice, visual direction, verified proof, compliance, KPIs) and the 30-day plan section of `04_content_calendar.md`. Every unknown is `TBD` with an owner.
+4. **Run `08_seo_web.md`** → populate `02_seo_web.md` (keyword clusters, meta, JSON-LD, GBP posts, technical notes) and build `assets/<client_slug>_landing_page.html` (single-file Tailwind, mobile-first). Verify the file exists and opens.
+5. **Run `09_paid_ads.md`** → populate `03_paid_ads.md` (campaign structure, audiences, ad copy variants, creative briefs, tracking plan, budget table **in the client's currency**).
+6. **Run `10_creative_factory.md`** → 12 captions, 2 SEO blog drafts, and at least one carousel JSON in `assets/`, then **render the PNGs** with the local script:
+   ```bash
+   python 02_templates/carousel_generator.py --input 03_clients/<client_slug>/assets/carousel_<topic>.json --output 03_clients/<client_slug>/assets
+   ```
+   Verify the PNG files exist on disk before claiming the step is done. The generator needs Pillow (`pip install -r 02_templates/requirements.txt`; on a managed Python use a virtualenv rather than `--break-system-packages`). If rendering still fails, save the JSON, record the exact error as a blocker, and continue with the rest of the pipeline.
+7. **Run `03_brand_qa.md`** on the whole client package → write the verdict into `05_qa_report.md` (`PASS` / `PASS WITH NOTES` / `FAIL`) with the specific issues and fixes. A `FAIL` means the deliverable stays draft and the failing items are listed — never silently "fixed" by weakening the check.
+8. **Close the run.** Update `00_company_os/project_status.md` (task rows, output paths, QA verdict, blockers), then commit and push with `Run fulfillment: <client> YYYY-MM-DD`, and summarise: files created, QA verdict, open `TBD`s, and the next action.
+
+**Rules for Run fulfillment:**
+- **Currency:** INR when the client is in India, **USD for every other country** (`00_company_os/packages_pricing.md`). One currency across the brand bible, ads budget, landing page and proposal. Never mixed.
+- **Language:** all client-facing output is **English**, whatever the client's country.
+- **Nothing is invented.** No fabricated reviews, client logos, results, awards or team sizes — `TBD` / `[CONFIRM: …]` instead. This is the most common way an onboarding deck fails QA.
+- **No live changes.** Never publish to a website, ad account or GBP, never send email/WhatsApp, and never spend money. Deliverables only, unless the user explicitly asks to publish.
+- **Idempotent re-runs.** A second `Run fulfillment <name>` updates the existing folder with a version bump and a short changelog line at the top of each changed file.
+- **Gates are blocking.** If the brand bible is missing core facts, the landing page cannot be finished — mark the dependent sections `TBD` and say which input unblocks them, rather than inventing a placeholder business.
+- **Definition of done:** all six client files exist and are specific to this client, the landing page renders, the PNGs exist, `05_qa_report.md` carries a verdict, `project_status.md` is updated, and the work is committed.
 
 ---
 
@@ -387,6 +402,14 @@ A task is done only when:
 ---
 
 ## 7. Quick Commands
+
+**Command palette (typing these triggers the protocols):**
+
+| Command | What runs | Protocol |
+|---|---|---|
+| `Run daily` | Full sales pipeline: reply scan → due follow-ups → **10 new leads in a fresh industry + country chosen from history** → outreach drafted in English, priced in the client's currency → QA → Gmail drafts | §5.7 + §5.9 |
+| `Run daily [Count] [Industry] in [Location]` | Same pipeline with your exact count, industry and location (e.g. `Run daily 10 law firms in Toronto`) | §5.9 Rule 4 |
+| `Run fulfillment [Client_Name]` | Whole client package: template copy → brand bible → SEO/web + landing page → paid ads → 12 captions + 2 blogs + carousel PNGs → brand QA verdict → commit | §5.10 |
 
 ```bash
 # Install template script dependency
