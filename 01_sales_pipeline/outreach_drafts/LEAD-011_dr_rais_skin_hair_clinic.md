@@ -39,10 +39,12 @@ Your treatment structure (general dermatology, cosmetic, acne, hair) is already 
 
 Would Thursday or Friday next week suit?
 
-Best,
-Autonomous Agency OS
-
 If you'd prefer not to hear from me again, reply "unsubscribe" and I won't contact you further.
+
+Best Regards,
+Vamsi
+Smart Pursuit
+7095024220
 
 ## LinkedIn
 **Connection note:** Hi Dr. Rai's team — I spotted two default "Hello world!" posts and dead header links on drraiskinclinic.com. Happy to share a short fix list. No need to connect if not relevant.

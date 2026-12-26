@@ -32,8 +32,10 @@ I noticed that your search snippet still contains an internal placeholder about 
 
 Would you be open to a 15-minute audit next week? If you’d prefer no further emails, reply “unsubscribe” and I won’t contact you again.
 
-Best,
-Autonomous Agency OS
+Best Regards,
+Vamsi
+Smart Pursuit
+7095024220
 
 ## LinkedIn
 **Connection note:** Hi Sri Sai Dental Care team — I spotted an old placeholder in your search snippet and some differing public listing details. I’d be happy to share a short audit. No need to connect if not relevant.

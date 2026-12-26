@@ -88,6 +88,10 @@ Hi ...
 **Subject:** ...
 **Body:**
 ...
+Best Regards,
+Vamsi
+Smart Pursuit
+7095024220
 
 ## LinkedIn
 **Connection note:** ...
@@ -124,10 +128,26 @@ Hi ...
 - Notes:
 ```
 
+## Sender Sign-off (standard — do not change)
+Every email body, follow-up email, reply and Gmail draft ends with this exact four-line block:
+
+```text
+Best Regards,
+Vamsi
+Smart Pursuit
+7095024220
+```
+
+- Do not use `Best,`, `Regards,`, `Autonomous Agency OS`, or any other variant as the email sign-off.
+- The opt-out line ("reply unsubscribe/stop…") stays in the body above the sign-off block; it never replaces it.
+- WhatsApp and LinkedIn messages stay short and sign off with the sender name only ("— Vamsi, Smart Pursuit") where a sign-off is needed at all.
+- The sign-off is a signature, not a claim: keep it as written, including the phone number format `7095024220`.
+
 ## Strict Rules
 - Personalize every message; never send a fully generic blast.
 - Use only factual observations from research/tracker.
 - No guaranteed rankings, leads, or revenue claims.
+- Every email uses the standard sender sign-off above (`Best Regards,` / `Vamsi` / `Smart Pursuit` / `7095024220`).
 - Keep WhatsApp/LinkedIn messages concise and human.
 - Include a clear CTA and easy opt-out.
 - Update `leads_tracker.csv` after drafting/sending status changes.

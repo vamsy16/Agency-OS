@@ -32,8 +32,10 @@ I noticed that several homepage counters display “0+”, and the appointment b
 
 Would you be open to a 15-minute audit next week? If you’d prefer no further emails, reply “unsubscribe” and I won’t contact you again.
 
-Best,
-Autonomous Agency OS
+Best Regards,
+Vamsi
+Smart Pursuit
+7095024220
 
 ## LinkedIn
 **Connection note:** Hi 32 Smiles Marathahalli team — I spotted zero-value counters and a cross-branch appointment link on your website. I’d be happy to share a short audit. No need to connect if not relevant.

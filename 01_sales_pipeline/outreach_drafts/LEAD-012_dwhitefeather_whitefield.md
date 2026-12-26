@@ -39,10 +39,12 @@ Points 1 and 3 are copy fixes; point 2 is four to six real treatment pages built
 
 Would next week work?
 
-Best,
-Autonomous Agency OS
-
 If you'd rather not receive further emails, reply "unsubscribe" and I won't contact you again.
+
+Best Regards,
+Vamsi
+Smart Pursuit
+7095024220
 
 ## LinkedIn
 **Connection note:** Hi DWhiteFeather team — I noticed your Vision section still references Hyderabad and that hair-transplant "guarantee" line. Happy to share a short copy and treatment-page plan. No need to connect if not relevant.

@@ -41,10 +41,12 @@ The booking link is a five-minute fix. The address/NAP and claim alignment is a 
 
 Would next week work?
 
-Best,
-Autonomous Agency OS
-
 If you'd prefer not to hear from me again, reply "unsubscribe" and I won't contact you further.
+
+Best Regards,
+Vamsi
+Smart Pursuit
+7095024220
 
 ## LinkedIn
 **Connection note:** Hi Liyansh Skin Clinic team — the main "Book via WhatsApp" button on your site points to a placeholder number, and the homepage has no address or map. Happy to share a short fix list. No need to connect if not relevant.

@@ -39,8 +39,10 @@ I build and repair small clinic sites. Two ways I can help:
 
 Would a 15-minute call this week be useful? If you'd rather not hear from me again, reply "unsubscribe" and I won't contact you further.
 
-Best,
-Autonomous Agency OS
+Best Regards,
+Vamsi
+Smart Pursuit
+7095024220
 
 ## LinkedIn
 **Connection note:** Hi Skin Lumina team — I tried skinlumina.in today and it returned an HTTP 500 both times. I fix small clinic sites; happy to share a quick recovery plan. No need to connect if not relevant.

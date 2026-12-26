@@ -39,10 +39,12 @@ Items 1 and 2 are a one-week fix. Item 3 is where a tracked booking form, WhatsA
 
 Would a 15-minute call next week be useful? I can bring the specific fix list.
 
-Best,
-Autonomous Agency OS
-
 If you'd prefer not to receive further emails, reply "unsubscribe" and I won't contact you again.
+
+Best Regards,
+Vamsi
+Smart Pursuit
+7095024220
 
 ## LinkedIn
 **Connection note:** Hi Dermasculpt team — your homepage stat counters currently display negative values and conflicting review totals. Happy to share a short credibility and booking-form fix list. No need to connect if not relevant.
