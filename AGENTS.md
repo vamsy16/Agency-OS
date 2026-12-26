@@ -3,7 +3,7 @@
 **Repository:** `autonomous-agency-os`  
 **Purpose:** A production-ready, file-based operating system for a 100% AI-run digital marketing agency.  
 **Designed for:** GitHub storage + Arena.ai Agent Mode execution.  
-**Last updated:** 2026-05-10
+**Last updated:** 2026-05-10 (Run Daily protocol added)
 
 This document is the master routing manual. Any agent (human or AI) working in this repo must read this file first, then load the relevant role prompt from `00_company_os/prompts/`.
 
@@ -184,6 +184,41 @@ These rules are mandatory when running this repo in Arena.ai Agent Mode.
 3. `08_seo_web.md` and/or `09_paid_ads.md` and/or `10_creative_factory.md`  
 4. `03_brand_qa.md` (mandatory)  
 5. `02_project_manager.md` (handoff/status)
+
+**C. Monthly client reporting (Success/Finance)**
+1. `11_client_success.md` (metrics -> monthly ROI report + upsell)  
+2. `12_finance_tax.md` (invoice/ledger/MRR update)  
+3. `03_brand_qa.md` (review client-facing report/invoice)  
+4. `02_project_manager.md` (close loop)
+
+### 5.7 "Run Daily" Command Protocol (permanent)
+
+**Trigger:** When the user types `Run daily` or `Run daily [Niche] in [City]`, execute this full Sales Department pipeline in **one single run, without asking for confirmation**.
+
+**Defaults (if niche/city not specified):** target high-ticket local businesses in **Bengaluru** (e.g., dental clinics, skin clinics, interior designers, or gyms). Use today’s date as `YYYY-MM-DD`.
+
+**Required inputs:** `AGENTS.md`, `00_company_os/prompts/04_lead_scout.md`, `00_company_os/prompts/05_sales_closer.md`, `00_company_os/prompts/03_brand_qa.md`, `01_sales_pipeline/leads_tracker.csv`, `01_sales_pipeline/outreach_drafts/`, connected Gmail (Inbox + Sent) via Arena.ai/native integrations.
+
+**Pipeline (execute in order, in one run):**
+1. **Check Gmail Inbox & Sent (replies).** Scan connected Gmail Inbox/Sent for replies from leads in `01_sales_pipeline/leads_tracker.csv` (match by email/domain/name). For each lead who replied:
+   - Update `Outreach_Status` to `Replied` in `leads_tracker.csv` (preserve other rows) and set `Next_Followup_Date` to the next business follow-up date or leave blank if booking in progress.
+   - Draft a warm, personalized reply (email) that acknowledges their response and proposes a 15-minute discovery call with 2-3 time options; save as `01_sales_pipeline/outreach_drafts/<Lead_ID>_<business_slug>_reply_<YYYY-MM-DD>.md` and create a ready-to-send Gmail draft (do not send automatically unless explicitly asked).
+2. **Draft due follow-ups.** For any lead with `Outreach_Status` = `Sent` whose `Next_Followup_Date` is today or earlier and who has **not** replied:
+   - Create a Gmail draft for the next follow-up (Follow-Up 1 or Follow-Up 2) using the existing outreach draft in `01_sales_pipeline/outreach_drafts/` (or generate the next follow-up if missing).
+   - Update `leads_tracker.csv`: advance status (`Sent` -> `Follow-Up 1`, or `Follow-Up 1` -> `Follow-Up 2`), set next `Next_Followup_Date` ( +3-4 days for FU1, +7-10 days for FU2 / close loop), and log action in Notes if column exists (otherwise keep row consistent).
+3. **Scout 5 new leads.** Use **native web search/browse** to find 5 new local businesses in the requested niche/city that have website/SEO leaks (missing local SEO/schema, weak mobile/CTA, no tracking/Meta Pixel, thin service pages, poor GBP activity, no clear funnel). Do **not** use Python for network requests. Record evidence/URLs in the outreach draft/research notes.
+4. **Create new outreach & Gmail drafts.** For each of the 5 new leads:
+   - Append to `01_sales_pipeline/leads_tracker.csv` with next `LEAD-###` IDs, concrete Top 3 Revenue Leaks, `Outreach_Status=New` then `Drafted` (or `Contacted` only if actually sent; drafting = not sent), and `Next_Followup_Date`.
+   - Save full outreach file to `01_sales_pipeline/outreach_drafts/<Lead_ID>_<business_slug>.md` (WhatsApp, cold email, LinkedIn, Follow-Up 1, Follow-Up 2, discovery-call objection script).
+   - Run `03_brand_qa.md` checks on the outreach (no guarantees, no fabricated claims, personalized, clear CTA, opt-out line). Record QA result in the draft's `## QA Review` section.
+   - Create a **ready-to-send Gmail draft** in the connected Gmail account for all 5 new leads (email subject/body from the draft). Do not auto-send.
+5. **Commit & summarize.** Commit all updates to GitHub (clear commit message, e.g., `Run daily: sales pipeline updates YYYY-MM-DD`) and give the user a short bulleted summary of: **(a)** who replied, **(b)** how many follow-up drafts are waiting in Gmail, and **(c)** the 5 new leads drafted today.
+
+**Safety/compliance for Run Daily:**
+- Never auto-send emails/messages; create drafts only unless the user explicitly asks to send.
+- Use only publicly available business contact info; keep PII minimal.
+- No fabricated personalization, metrics, or guarantees.
+- If Gmail is not connected/accessible, still complete file-based steps (tracker/outreach drafts/QA), clearly report the Gmail blocker, and commit the file updates.
 
 **C. Monthly client reporting (Success/Finance)**
 1. `11_client_success.md` (metrics -> monthly ROI report + upsell)  
