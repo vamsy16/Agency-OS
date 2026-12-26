@@ -32,8 +32,10 @@ I noticed placeholder Latin text in your homepage hero and a Prosthetic Rehabili
 
 Would you be open to a 15-minute audit next week? If you’d prefer no further emails, reply “unsubscribe” and I won’t contact you again.
 
-Best,
-Autonomous Agency OS
+Best Regards,
+Vamsi
+Smart Pursuit
+7095024220
 
 ## LinkedIn
 **Connection note:** Hi Dr. Shetty’s Dental team — I spotted placeholder hero copy and a misrouted treatment link on your website. I’d be happy to share a short audit. No need to connect if not relevant.
