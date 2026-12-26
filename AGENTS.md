@@ -335,8 +335,9 @@ Applies whenever `Run daily` is typed **without** a niche and location. It decid
 1. Drop every pair blocked by the hard constraints above.
 2. Drop vertical × market combinations where the first-touch channel or the language would break a compliance rule (e.g. Canada cold email without a documented consent basis).
 3. Among the remainder, rank by **oldest vertical last-used date** first, then **fewest appearances in the last 5 runs**, then **market under-representation** (country with the fewest runs wins).
-4. Pick the top pair. If duplicates later force replacements (Section 5.8 Rule 1), replacement leads must stay inside the **same vertical and market** — swapping to a different country to find easier prospects is a protocol violation.
-5. Record the decision in the research note and in `project_status.md`: *pair chosen → what was rejected for recency → which rule slot it fills*.
+4. **Break any remaining tie without inventing a preference:** the country with the fewest leads in the tracker wins, then the vertical with the lower pool number (Rule 2 table, #1 first), then the hub that appears earliest in its market row. Two agents following this order must reach the same pair from the same tracker — if they do not, the history was read incorrectly.
+5. Pick the top pair. If duplicates later force replacements (Section 5.8 Rule 1), replacement leads must stay inside the **same vertical and market** — swapping to a different country to find easier prospects is a protocol violation.
+6. Record the decision in the research note and in `project_status.md`: *pair chosen → what was rejected for recency → which rule slot it fills*.
 
 #### Rule 3 — Adapt currency, language and tone to the market
 
