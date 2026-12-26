@@ -134,6 +134,7 @@ This is the contract between agents. An agent must not start until its required 
 5. **QA gate.** No client-facing deliverable is "final" until `03_brand_qa.md` has been run and the QA report shows PASS (or PASS WITH NOTES and notes are resolved).
 6. **File-first outputs.** Every deliverable must be saved to its defined path. Do not leave important work only in chat.
 7. **Deterministic naming.** Use the naming conventions in Section 3 so other agents can locate files.
+8. **Zero duplicates, no phantom sends.** No prospect enters `leads_tracker.csv` without the 3-point deduplication check, no Gmail draft is created without the Gmail deduplication check, and no lead is marked `Sent` until the email is confirmed in Gmail's `Sent` folder. See Section 5.8 — this rule overrides any conflicting instruction in a prompt file.
 
 ---
 
@@ -197,28 +198,79 @@ These rules are mandatory when running this repo in Arena.ai Agent Mode.
 
 **Defaults (if niche/city not specified):** target high-ticket local businesses in **Bengaluru** (e.g., dental clinics, skin clinics, interior designers, or gyms). Use today’s date as `YYYY-MM-DD`.
 
-**Required inputs:** `AGENTS.md`, `00_company_os/prompts/04_lead_scout.md`, `00_company_os/prompts/05_sales_closer.md`, `00_company_os/prompts/03_brand_qa.md`, `01_sales_pipeline/leads_tracker.csv`, `01_sales_pipeline/outreach_drafts/`, connected Gmail (Inbox + Sent) via Arena.ai/native integrations.
+**Required inputs:** `AGENTS.md`, `00_company_os/prompts/04_lead_scout.md`, `00_company_os/prompts/05_sales_closer.md`, `00_company_os/prompts/03_brand_qa.md`, `01_sales_pipeline/leads_tracker.csv`, `01_sales_pipeline/outreach_drafts/`, connected Gmail (**Inbox, Sent, Drafts and Scheduled**) via Arena.ai/native integrations.
 
 **Pipeline (execute in order, in one run):**
 1. **Check Gmail Inbox & Sent (replies).** Scan connected Gmail Inbox/Sent for replies from leads in `01_sales_pipeline/leads_tracker.csv` (match by email/domain/name). For each lead who replied:
    - Update `Outreach_Status` to `Replied` in `leads_tracker.csv` (preserve other rows) and set `Next_Followup_Date` to the next business follow-up date or leave blank if booking in progress.
    - Draft a warm, personalized reply (email) that acknowledges their response and proposes a 15-minute discovery call with 2-3 time options; save as `01_sales_pipeline/outreach_drafts/<Lead_ID>_<business_slug>_reply_<YYYY-MM-DD>.md` and create a ready-to-send Gmail draft (do not send automatically unless explicitly asked).
-2. **Draft due follow-ups.** For any lead with `Outreach_Status` = `Sent` whose `Next_Followup_Date` is today or earlier and who has **not** replied:
+2. **Draft due follow-ups.** For any lead with `Outreach_Status` = `Sent` or `Follow-Up 1` that is confirmed in Gmail `Sent`, whose `Next_Followup_Date` is today or earlier, and who has **not** replied:
+   - Run the **Gmail deduplication check (Section 5.8, Rule 2)** for the recipient address and business name first. If an active draft or scheduled email already exists, reuse it — do not create a second draft.
    - Create a Gmail draft for the next follow-up (Follow-Up 1 or Follow-Up 2) using the existing outreach draft in `01_sales_pipeline/outreach_drafts/` (or generate the next follow-up if missing).
-   - Update `leads_tracker.csv`: advance status (`Sent` -> `Follow-Up 1`, or `Follow-Up 1` -> `Follow-Up 2`), set next `Next_Followup_Date` ( +3-4 days for FU1, +7-10 days for FU2 / close loop), and log action in Notes if column exists (otherwise keep row consistent).
+   - Update `leads_tracker.csv`: advance status (`Sent` -> `Follow-Up 1`, or `Follow-Up 1` -> `Follow-Up 2`), set next `Next_Followup_Date` (**+3 days after the Follow-Up 1 send**, **+5 days after the Follow-Up 2 send**; close the lead `Lost` / `Not a Fit` after Follow-Up 2 with no reply), and log the action if a Notes column exists (otherwise keep the row consistent). Date arithmetic only starts once the email is confirmed in Gmail `Sent` — never from a draft.
 3. **Scout 5 new leads.** Use **native web search/browse** to find 5 new local businesses in the requested niche/city that have website/SEO leaks (missing local SEO/schema, weak mobile/CTA, no tracking/Meta Pixel, thin service pages, poor GBP activity, no clear funnel). Do **not** use Python for network requests. Record evidence/URLs in the outreach draft/research notes.
+   - **Deduplicate before you draft.** Every candidate must pass the **3-point check (Section 5.8, Rule 1)** — normalized root domain, last-10-digit phone, fuzzy business name + city — against all existing rows regardless of status. A match is skipped immediately and replaced with a different business; the skipped candidate, the matched `Lead_ID` and the matched point go into the research note. Five leads means five *unique* leads, not five attempts.
 4. **Create new outreach & Gmail drafts.** For each of the 5 new leads:
-   - Append to `01_sales_pipeline/leads_tracker.csv` with next `LEAD-###` IDs, concrete Top 3 Revenue Leaks, `Outreach_Status=New` then `Drafted` (or `Contacted` only if actually sent; drafting = not sent), and `Next_Followup_Date`.
+   - Append to `01_sales_pipeline/leads_tracker.csv` with next `LEAD-###` IDs, concrete Top 3 Revenue Leaks, `Outreach_Status=New` then `Drafted` (or `Sent` only once the email is confirmed in Gmail `Sent`; drafting = not sent), and leave `Next_Followup_Date` empty until a real send.
    - Save full outreach file to `01_sales_pipeline/outreach_drafts/<Lead_ID>_<business_slug>.md` (WhatsApp, cold email, LinkedIn, Follow-Up 1, Follow-Up 2, discovery-call objection script).
    - Run `03_brand_qa.md` checks on the outreach (no guarantees, no fabricated claims, personalized, clear CTA, opt-out line). Record QA result in the draft's `## QA Review` section.
-   - Create a **ready-to-send Gmail draft** in the connected Gmail account for all 5 new leads (email subject/body from the draft). Do not auto-send.
+   - Create a **ready-to-send Gmail draft** in the connected Gmail account for all 5 new leads (email subject/body from the draft). Do not auto-send. **Run the Gmail deduplication check (Section 5.8, Rule 2) for each recipient first** — search `Drafts`, `Scheduled` and `Sent` by email address and business name — and skip any lead that already has an active draft or scheduled email.
+   - Close the run by checking the lead/draft/no-match counts against the tracker so no row exists without either a draft or a documented reason.
 5. **Commit & summarize.** Commit all updates to GitHub (clear commit message, e.g., `Run daily: sales pipeline updates YYYY-MM-DD`) and give the user a short bulleted summary of: **(a)** who replied, **(b)** how many follow-up drafts are waiting in Gmail, and **(c)** the 5 new leads drafted today.
 
 **Safety/compliance for Run Daily:**
 - Never auto-send emails/messages; create drafts only unless the user explicitly asks to send.
 - Use only publicly available business contact info; keep PII minimal.
 - No fabricated personalization, metrics, or guarantees.
-- If Gmail is not connected/accessible, still complete file-based steps (tracker/outreach drafts/QA), clearly report the Gmail blocker, and commit the file updates.
+- If Gmail is not connected/accessible, still complete file-based steps (tracker/outreach drafts/QA), clearly report the Gmail blocker, and commit the file updates. Never mark a lead `Sent` without Gmail `Sent` confirmation.
+- Zero duplicates: the 3-point lead check and the Gmail draft check in Section 5.8 are mandatory on every run, including runs over new niches and runs that repeat an earlier city.
+
+---
+
+### 5.8 Zero-Duplicate & Scheduled-Email Protocol (permanent)
+
+This protocol applies to **every** sales run — `Run daily`, a manual sales sprint, or a one-off lead request — and is enforced by `04_lead_scout.md` and `05_sales_closer.md`. A run that skips these checks is invalid and must be redone. Section 5.8 overrides any conflicting wording elsewhere in this repo.
+
+#### Rule 1 — 3-point lead deduplication (before any row is logged)
+
+Before appending a prospect to `01_sales_pipeline/leads_tracker.csv`, compare it with **every existing row** — including `Drafted`, `Sent`, `Follow-Up 1`, `Follow-Up 2`, `Replied`, `Proposal Sent`, `Won`, `Lost` and `Not a Fit` — on all three points:
+
+| # | Check | Normalisation | Duplicate when |
+|---|---|---|---|
+| a | **Website root domain** | lowercase; strip `http://`, `https://`, `www.`, port, path, query and fragment, and any trailing slash (`https://www.SmileCraftDental.in/about/` → `smilecraftdental.in`) | the root domains are equal |
+| b | **Phone number** | strip every non-digit character, then keep only the **last 10 digits** (drops `+91`, leading `0`, spaces, dashes, brackets) | the resulting 10-digit strings are equal |
+| c | **Business name + city** | lowercase; strip punctuation and extra whitespace; drop legal noise (`the`, `and`, `&`, `pvt`, `pvt ltd`, `private limited`, `llp`, `inc`) **and generic category words** (`dr`, `doctor`, `clinic`, `hospital`, `skin`, `hair`, `dental`, `care`, `centre`, `center`, `advanced`, `aesthetics`, `cosmetic`, `cosmetology`, `health`, `wellness`, `spa`, `beauty`, `laser`, plus the city name itself); match city case-insensitively | **same city** and either ≥ 2 overlapping *significant* tokens remain after that cleaning, or cleaned-name similarity ≥ **0.85** (e.g. `difflib.SequenceMatcher`) |
+
+- **If any one point matches, the prospect is a duplicate.** Skip it immediately and scout a different business. Do not "add one more row anyway", and do not lower the bar to reach the requested five.
+- **Status is irrelevant.** A `Lost` clinic from six months ago still blocks the same domain, phone number and name+city.
+- **Record the evidence.** In the research note, log: candidate → matched `Lead_ID` → which point matched (a/b/c) → action (`skipped`, replaced by X). This is the audit trail proving the check ran.
+- **Never mutate history to make room.** Do not delete, merge, renumber or overwrite an existing row, and never reuse a `LEAD-###` ID.
+- A lead with no website and no phone number (walk-in or DM-only prospect) must still pass point (c) before being logged.
+- Two branches, sub-brands or `m.`/`blog.` subdomains of an already-tracked domain are duplicates for this check unless the user explicitly approves them as separate accounts.
+- **Generic words never count as a name match.** `Dr. Rai's Skin & Hair Clinic`, `Dr. Shetty's Dental Clinic` and `Skin & Hair Clinic` are different businesses: after removing generic vocabulary, no two significant tokens overlap and the cleaned-name similarity stays below 0.85. Brand tokens (the doctor's name, the practice's distinctive word) are what must match.
+
+#### Rule 2 — Gmail deduplication (before any draft is created)
+
+Before creating a cold-email, follow-up or reply draft, search the connected Gmail **by recipient email address and by business name**:
+
+1. `in:sent` — has this lead already been emailed? (recommended query: `in:sent "<email>" OR "<business name>"`).
+2. `in:drafts` — is there already a draft waiting? Gmail's **Scheduled** (send-later) emails are stored as `DRAFT`-labelled messages, so this search covers Scheduled too.
+3. `in:anywhere` — the backstop that also catches spam/trash/archive, and any address variant.
+
+- If an **active draft or scheduled email already exists** for that lead, **do not create a second one**. Reuse it with `update_draft`, or leave it untouched and report it. A duplicate draft is a protocol violation, even if the wording is better.
+- If the lead is already in `Sent`, create a follow-up draft only when that follow-up is actually due by the Rule 3 arithmetic; otherwise report "already sent — awaiting reply".
+- One live email per lead per stage: at most one active cold-email draft, one active Follow-Up 1 draft, one active Follow-Up 2 draft.
+- Record the check in `00_company_os/project_status.md`: lead → search terms used → outcome (`reused draft <id>` / `created draft <id>` / `already sent` / `already scheduled`).
+
+#### Rule 3 — Scheduled vs. Sent (`Sent` status and `Next_Followup_Date` arithmetic)
+
+- A lead is marked **`Sent`** — and only then receives a `Next_Followup_Date` — when the email is **confirmed in Gmail's `Sent` folder**.
+- Emails sitting in **`Drafts`** or **`Scheduled`** do **not** count. The lead keeps its pre-send status (`Drafted`) and no follow-up date is calculated, because nothing has been sent yet.
+- Follow-up intervals (these replace the earlier `+3-4` / `+7-10` guidance wherever it appears):
+  - **Follow-Up 1 = cold-email send date + 3 days**
+  - **Follow-Up 2 = Follow-Up 1 send date + 5 days**
+- After Follow-Up 2 with no reply, close the lead as `Lost` or `Not a Fit` — do not invent a third follow-up.
+- If Gmail is unavailable, no lead may be marked `Sent`; leave the rows at `Drafted`, state the blocker, and commit the file-based work.
 
 **C. Monthly client reporting (Success/Finance)**
 1. `11_client_success.md` (metrics -> monthly ROI report + upsell)  

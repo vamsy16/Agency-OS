@@ -2,12 +2,13 @@
 - Date: 2026-12-26
 - Agent: 05 Outreach & Sales Closer
 - Client/Lead: LEAD-011 — Dr. Rai's Skin & Hair Clinic, Whitefield, Bengaluru
-- Status: Draft — QA passed; not sent
+- Status: **Sent 2026-12-26** — confirmed in Gmail `Sent` (message `1a2b0b3623447594`, 10:24 IST); Follow-Up 1 due 2026-12-29
 - Version: 1.0
 - Niche/City: Skin & Hair Clinic / Bengaluru
 - Primary channel: Email
 - Recommended offer: Starter Growth
-- Planned outreach: 2026-12-28
+- Dedup check: root domain / last-10-digit phone / business name + city → no match against LEAD-001–010 (checked 2026-12-26; log in the research note)
+- Outreach sent: 2026-12-26 (was planned for 2026-12-28)
 - Research note: `01_sales_pipeline/outreach_drafts/_lead_research_skin_clinic_bengaluru_2026-12-26.md`
 
 ## Lead Summary

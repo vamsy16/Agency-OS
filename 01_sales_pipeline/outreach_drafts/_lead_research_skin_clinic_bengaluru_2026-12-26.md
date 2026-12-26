@@ -105,8 +105,23 @@ Starter Growth: treat the first 30 days as a rescue-and-foundation sprint — ge
 
 ---
 
+## Deduplication Log (`AGENTS.md` §5.8 Rule 1)
+Checked on 2026-12-26 against all existing rows (LEAD-001 to LEAD-010 at the time of the run), on all three points:
+
+| Candidate | Root domain | Phone (last 10) | Name + city | Result |
+|---|---|---|---|---|
+| Dr. Rai's Skin & Hair Clinic | `drraiskinclinic.com` — no match | `9113957198` — no match | significant tokens `{rai}` vs dental rows `{trivikram, all, smiles}` / `{shetty}` — no match | Accepted → LEAD-011 |
+| DWhiteFeather Advanced Hair & Skin Clinic | `dwhitefeather.in` — no match | `9310088416` — no match | tokens `{dwhitefeather}` — no match | Accepted → LEAD-012 |
+| Dermasculpt Clinic | `dermasculptclinic.com` — no match | `9916906661` — no match | tokens `{dermasculpt}` — no match | Accepted → LEAD-013 |
+| Liyansh Skin Clinic | `liyanshskinclinic.com` — no match | `9986545110` — no match | tokens `{liyansh}` — no match | Accepted → LEAD-014 |
+| Skin Lumina Advanced Dermatology & Cosmetology Centre | `skinlumina.in` — no match | `9900505703` — no match | tokens `{lumina}` — no match | Accepted → LEAD-015 |
+
+No candidate was skipped on this run, because the previous batch was all dental clinics with unrelated domains, phone numbers and brand names.
+
+**Rule-refinement note (important for future runs):** a naive "≥ 2 shared tokens" test produced false positives — `Dr. Rai's Skin & Hair Clinic` shared `dr`/`s`/`clinic` with `Dr. Shetty's Dental Clinic`, which are obviously different businesses. The protocol therefore strips generic vocabulary (`dr`, `doctor`, `clinic`, `hospital`, `skin`, `hair`, `dental`, `care`, `centre`, `advanced`, `aesthetics`, `cosmetic`, `health`, `wellness`, `laser`, legal suffixes and the city name) **before** comparing, and only counts the remaining brand tokens. Without that cleaning the check is either useless (flags everything) or dangerous (flags nothing).
+
 ## Handoff to Agent 05 (Sales Closer)
 - Five leads with exactly three sourced leaks each are ready in `01_sales_pipeline/leads_tracker.csv` as LEAD-011 to LEAD-015, status `Drafted`.
 - Best-fit offer per lead is in the table above; all pricing angles come from `00_company_os/packages_pricing.md`.
 - Channel routing: email for LEAD-011, LEAD-012, LEAD-013 and LEAD-015; WhatsApp-only for LEAD-014 (no public email address).
-- Every owner-verifiable statement above should be re-checked by a human before the message is sent; nothing in this batch has been sent.
+- Every owner-verifiable statement above should be re-checked by a human before the message is sent. Update 2026-12-26: LEAD-011 was sent from Gmail at 10:24 IST and is confirmed in `Sent`; LEAD-012, LEAD-013 and LEAD-015 have **no** draft left in Gmail and are unsent; LEAD-014 is WhatsApp-only.

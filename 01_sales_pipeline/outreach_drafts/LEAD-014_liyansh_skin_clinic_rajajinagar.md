@@ -7,6 +7,7 @@
 - Niche/City: Skin Clinic / Bengaluru
 - Primary channel: WhatsApp (no public email address found — no Gmail draft created for this lead)
 - Recommended offer: Starter Growth
+- Dedup check: root domain / last-10-digit phone / business name + city → no match against LEAD-001–010 (checked 2026-12-26; log in the research note)
 - Planned outreach: 2026-12-28
 - Research note: `01_sales_pipeline/outreach_drafts/_lead_research_skin_clinic_bengaluru_2026-12-26.md`
 
