@@ -2,11 +2,12 @@
 - Last updated: 2026-12-26
 - Project/Goal: Run Daily — sales department pipeline (Gmail reply check, due follow-ups, 5 new Bengaluru leads, outreach + QA, Gmail drafts)
 - Owner: Project & SOP Manager (Agent 02)
-- Overall status: Complete for the 2026-12-26 runs (run 3 added LEAD-016 to LEAD-020, interior design); all outreach is unsent (drafts only)
+- Overall status: Complete for the 2026-12-26 runs (run 4 added LEAD-021 to LEAD-030 — first global batch: B2B SaaS in Austin, USA, USD pricing); all outreach is unsent (drafts only)
 
 ## Run Log
 | Run date | Trigger | Niche/City | New leads | Replies found | Follow-ups drafted | Gmail drafts created | Commit |
 |---|---|---|---|---|---|---|---|
+| 2026-12-26 (run 4) | `Run daily` (no niche/location) | **B2B SaaS / Austin, USA** — first non-Indian market; chosen by §5.9 rotation: B2B SaaS never used, USA had zero tracked leads | LEAD-021 to LEAD-030 (10) | 0 (inbox held only a Google security alert and a Rank Math promotion) | 0 (LEAD-011 FU1 is 2026-12-29; no other row holds a date) | 5 (see TASK-027) | `Run daily: B2B SaaS Austin batch + USD pricing 2026-12-26` |
 | 2026-12-26 (run 3) | `Run daily` | Interior design studios / Bengaluru (third vertical, chosen so the pipeline is not saturated with dental and skin clinics) | LEAD-016 to LEAD-020 | 0 (inbox has only a Google security alert and a Rank Math promotion) | 0 (no lead reached its follow-up date) | 5 (see TASK-016) | `Run daily: interior design leads + protocol-compliant drafts 2026-12-26` |
 | 2026-12-26 (run 2) | `Run daily` | Skin & aesthetic clinics / Bengaluru (default niche, deliberately different from the preceding dental batch) | LEAD-011 to LEAD-015 | 0 | 0 (no lead in `Sent` status) | 4 (see below) | `Run daily: sales pipeline updates 2026-12-26` |
 | 2026-12-26 (run 1) | Direct five-lead brief | Dental clinics / Bengaluru | LEAD-006 to LEAD-010 | not scanned | 0 | 0 | previous commit |
@@ -36,11 +37,16 @@
 | 2026-12-26 | Unrestrict `Run daily`: any industry, any city/country worldwide, English-only outreach, history-aware rotation, default 10 leads, manual `Run daily [Count] [Industry] in [Location]` override | Agents 02 + 04 + 05 | 2026-12-26 | Done | `AGENTS.md` §5.7 + §5.9 (rewritten as unrestricted) + §4 handoff rule 9<br>`00_company_os/prompts/04_lead_scout.md`<br>`00_company_os/prompts/05_sales_closer.md` | Fixed niche/country pools removed and relabelled as illustration-only; rotation stops only on legal/platform exclusions; default count 10; English-only rule in both prompts | None | 2026-12-26 |
 | 2026-12-26 | Move to dual global pricing: INR for India, USD for every other country, and make proposals pick the currency automatically | Agents 02 + 06 | 2026-12-26 | Done | `00_company_os/packages_pricing.md` (rewritten)<br>`00_company_os/prompts/06_legal_proposals.md`<br>`AGENTS.md` §5.9 Rule 3<br>`00_company_os/prompts/05_sales_closer.md` | ₹12,000 / ₹25,000 / ₹45,000+ and $350 / $750 / $1,500+ applied across tiers, add-ons, setup fees and the rotation table; proposal step 2 sets the currency before any number is written | Retires the earlier indicative GBP/AED/AUD/CAD/SGD/EUR figures (see Blockers) | 2026-12-26 |
 | 2026-12-26 | Add the one-command `Run fulfillment [Client_Name]` shortcut for the whole delivery pipeline | Agents 02 + 07 | 2026-12-26 | Done | `AGENTS.md` §5.10 (new) + §7 command palette<br>`00_company_os/prompts/07_account_strategist.md` (Run fulfillment Mode section) | Template copy → brand bible → SEO/web + landing page → ads → captions/blogs/carousel PNGs (rendered and verified) → brand QA verdict → status + commit, with idempotent re-runs and no live changes | Nothing was executed against a real client in this task | 2026-12-26 |
+| 2026-12-26 | Run the §5.9 rotation read and select the run-4 industry + market | Agent 04 | 2026-12-26 | Done | Research note, 'Rotation read' section | Tracker (20 rows, all India) + Run Log read first; B2B SaaS / Austin, USA chosen on the never-used + fewest-country tie-break; the previous three pairs were rejected | None | 2026-12-26 |
+| 2026-12-26 | Research 10 B2B SaaS companies in Austin with three sourced leaks each, and dedup all ten | Agent 04 | 2026-12-26 | Done | `01_sales_pipeline/outreach_drafts/_lead_research_b2b_saas_austin_2026-12-26.md` | 3-point dedup clean against all 20 rows; two shortlist candidates dropped as unverifiable (hayessoft.com now redirects to Frontline Education; closedloop.ai is a different company) | None | 2026-12-26 |
+| 2026-12-26 | Write ten English outreach packages with USD pricing and run brand QA | Agents 05 + 03 | 2026-12-26 | Done | `01_sales_pipeline/outreach_drafts/LEAD-021…030_*.md` | PASS recorded in all ten; USD is the only currency in every file, CAN-SPAM basis stated, no WhatsApp for US leads | Five leads publish no usable sales email → LinkedIn-first packages | 2026-12-26 |
+| 2026-12-26 | Append LEAD-021 to LEAD-030 and create the Gmail drafts | Agents 04 + 05 | 2026-12-26 | Done | `01_sales_pipeline/leads_tracker.csv` (30 rows) + 5 Gmail drafts | Tracker verified 30 rows × 10 cols with `City=Austin, USA`; Gmail `in:anywhere` for 10 domains + 5 addresses returned 0 messages before drafting | 5 of 10 leads carry a draft — the rest have no published email | 2026-12-26 |
 
 ## Due Soon / Overdue
 - **`Next_Followup_Date` is now empty for every unsent row** (`New`/`Drafted`), per `AGENTS.md` §5.8 Rule 3 — a draft is not a send. The planned outreach dates therefore live here, not in the column: LEAD-006 to LEAD-010 and LEAD-012 to LEAD-015 are planned for **2026-12-28**.
 - LEAD-011 was sent 2026-12-26 → `Next_Followup_Date` **2026-12-29** (Follow-Up 1, +3 days). All are unsent, so no lead is marked `Contacted`.
 - LEAD-016 to LEAD-020 are also unsent (`Drafted`, empty `Next_Followup_Date`); their planned outreach date is **2026-12-28**, which would put Follow-Up 1 on 2026-12-31 and Follow-Up 2 on 2027-01-05.
+- LEAD-021 to LEAD-030 (B2B SaaS / Austin, USA) are unsent (`Drafted`, empty `Next_Followup_Date`), planned for **2026-12-28** → Follow-Up 1 2026-12-31, Follow-Up 2 2027-01-05. USD only in this batch.
 - If the remaining outreach goes out on 2026-12-28: Follow-Up 1 on **2026-12-31**, Follow-Up 2 on **2027-01-05** (+3 / +5 days).
 - Legacy dates now in the past and unresolved: LEAD-002 (Contacted, 2026-05-12), LEAD-004 (Follow-Up 1, 2026-05-13), LEAD-005 (Proposal Sent, 2026-05-14). No matching Gmail history exists for these addresses, so they were not advanced automatically.
 
@@ -67,6 +73,18 @@
 - [x] Tracker appended, not rewritten: LEAD-001–015 untouched, LEAD-016–020 added with unique IDs and `Outreach_Status=Drafted`.
 - [x] Five Gmail drafts created for the five leads that publish an email address. Nothing was sent.
 - [x] `03_brand_qa.md` checks recorded as PASS in all five drafts; every quoted number belongs to the business's own copy and is used only to show an inconsistency.
+
+### Run Daily (2026-12-26, run 4 — B2B SaaS / Austin, USA)
+- [x] Rotation read first: `leads_tracker.csv` (20 rows, all India) then the Run Log; the three earlier `Bengaluru` pairs were rejected and B2B SaaS / Austin, USA selected as the never-used vertical in the country with no tracked leads.
+- [x] Reply scan: `in:inbox newer_than:3d` returned only a Google security alert and a Rank Math promotion — no lead replied.
+- [x] Follow-up queue: LEAD-011 is the only row carrying a date (2026-12-29, not yet due), so nothing was drafted.
+- [x] Ten Austin B2B SaaS companies researched with native search/browse only; three leaks each, all quoted from the company's own pages.
+- [x] Three-point dedup before writing: all ten clean on domain, phone and name+city against LEAD-001–020.
+- [x] Gmail dedup before drafting: `in:anywhere` on ten domains and five addresses returned 0 messages; `list_drafts` showed no matching draft.
+- [x] Tracker appended, not rewritten: LEAD-001–020 untouched; LEAD-021–030 added with `City=Austin, USA` and `Outreach_Status=Drafted`.
+- [x] Five Gmail drafts created (021 Media Excel, 022 Asure, 023 Megaventory, 026 Aurigo, 030 One Model). Nothing sent.
+- [x] English-only copy, USD-only pricing, CAN-SPAM basis recorded per draft, no cold WhatsApp for US leads.
+- [x] `03_brand_qa.md` PASS recorded in all ten drafts.
 
 ### QA & Compliance
 - [x] All client-facing deliverables passed `03_brand_qa.md`.
@@ -95,6 +113,8 @@
 | 2026-12-26 | A repeated `in:sent` search including the subject terms Dermasculpt / DWhiteFeather / "Skin Lumina" returns **0** messages, while the same subject filter outside `in:sent` returns the three messages with no labels | Send state for LEAD-012/013/015 is ambiguous: they were drafted, left `Drafts`, and never reached `Sent` | Agent 05 / human owner | Did not flip any of the three to `Sent`; all three stay `Drafted` with an empty `Next_Followup_Date` | Open |
 | 2026-12-26 | De Panache publishes no email or phone on its own site; public listings give `info@depanacheinteriors.com` (a different domain from `depanache.in`), an optional `atreyee@…` address and two Koramangala addresses | LEAD-017's recipient address and NAP are unverified against the studio | Agent 04 | Recorded `[CONFIRM: …]` in the draft and research note; used the single most consistently listed address for the Gmail draft so the owner can verify before sending | Open |
 | 2026-12-26 | Interior design leaks are page-content observations only — no Lighthouse, mobile or GBP audit | A fast-moving studio may fix these between research and send | Agent 04 | Limitations documented; every draft carries a re-verify note | Open |
+| 2026-12-26 | Five of ten Austin leads publish no usable sales email (Mimiran's contact form is broken; Novi/Setpoint have forms only; Cratejoy exposes a buyer-support queue; Markaaz a press address) | Only 5 of 10 Gmail drafts could exist for run 4 | Agent 05 | Built LinkedIn-first packages for those five, invented no address, and said so in the run summary | Open — verify a sales contact via LinkedIn before 2026-12-28 |
+| 2026-12-26 | Two shortlist candidates could not be verified as Austin B2B SaaS: `hayessoft.com` redirects to Frontline Education (acquired) and `closedloop.ai` belongs to a different company | Including them would have produced unverifiable leaks | Agent 04 | Dropped both and replaced them inside the same vertical and market, as §5.9 Rule 2 requires | Closed |
 | 2026-12-26 | `Run daily` with no niche/location previously defaulted to Bengaluru, which re-used the same market run after run | Every batch landed in one city until the user intervened, so the pipeline never tested higher-LTV global verticals | Agent 02 | Replaced the default with `AGENTS.md` §5.9: read the Run Log first, never repeat the previous `Niche + City` pair, rotate verticals and hubs, adapt currency/tone/compliance per market; manual `Run daily [Niche] in [Location]` still overrides | Closed |
 | 2026-12-26 | Non-INR tier prices (GBP/AED/AUD/CAD/SGD/EUR) were indicative conversions with an open FX-confirmation blocker | A stale rate could have mispriced an international proposal | Agent 05 | **Retired** by the dual-pricing model: every non-Indian market is now quoted in **USD** only ($350 / $750 / $1,500+), so no FX table exists to go stale | Closed |
 
@@ -108,4 +128,5 @@
 4. Find or request a public email (or confirm WhatsApp-only) for LEAD-014, and add `Drafted` to the prompt 04 status enum.
 5. Resolve the LEAD-012/013/015 send state: say whether to re-draft the three emails (they are absent from `Drafts` and from `Sent`, with no Sent label), and whether to treat them as never sent.
 6. Confirm De Panache's canonical contact details before LEAD-017 goes out — the site publishes no email or phone, and public listings disagree (`depanache.in` vs `depanacheinteriors.com`, two Koramangala addresses).
-7. Three active Gmail drafts exist for businesses that are not in `leads_tracker.csv` (Galaxy Dental `r-7134646595645752516`, D'LIFE `r6853723717860708364`, SunSolar `r-7973512065332472767`). They were left untouched; either log those leads or archive the drafts so the tracker stays the single source of truth.
+7. Run 4 follow-through: five Austin leads have no published sales email (Mimiran, Novi Labs, Setpoint, Cratejoy, Markaaz) — find a named decision-maker on LinkedIn before 2026-12-28, or send those five LinkedIn-first and record it.
+8. Three active Gmail drafts exist for businesses that are not in `leads_tracker.csv` (Galaxy Dental `r-7134646595645752516`, D'LIFE `r6853723717860708364`, SunSolar `r-7973512065332472767`). They were left untouched; either log those leads or archive the drafts so the tracker stays the single source of truth.
