@@ -30,7 +30,7 @@ Autonomous Agency OS runs a digital marketing agency as a coordinated team of 12
 ### Department B — Sales / Legal
 | # | Agent | Prompt | Primary Responsibility | Key Outputs |
 |---|---|---|---|---|
-| 04 | Lead Scout & Market Researcher | `00_company_os/prompts/04_lead_scout.md` | Find niche/city leads in **both** motions — `General_SEO` (website/SEO leaks, `Run daily`) and `Active_Advertiser` (live paid ads with funnel leaks, `Run ads-sales`) — using native web research | `01_sales_pipeline/leads_tracker.csv` (updated rows, `Lead_Type` set) |
+| 04 | Lead Scout & Market Researcher | `00_company_os/prompts/04_lead_scout.md` | Find niche/city leads in **any of the four service motions** — `Paid_Ads` (live ads with funnel leaks, `Run ads-sales`), `SEO_Local` (`Run seo-sales`), `Web_Design` (`Run web-sales`), `Social_Media` (`Run social-sales`), plus legacy `General_SEO` — using native web research | `01_sales_pipeline/leads_tracker.csv` (updated rows, `Lead_Type` set) |
 | 05 | Outreach & Sales Closer | `00_company_os/prompts/05_sales_closer.md` | Write personalized outreach, follow-ups, and discovery call objection scripts for both lead types — including the ad-fix angle that quotes the prospect's live ad and landing-page leak | `01_sales_pipeline/outreach_drafts/<lead_id>_<business>.md` |
 | 06 | Proposal & Contract Generator | `00_company_os/prompts/06_legal_proposals.md` | Draft SOWs, SLAs, NDAs, service agreements | `01_sales_pipeline/proposals/<client>_proposal.md` (+ contract files) |
 
@@ -100,7 +100,7 @@ autonomous-agency-os/
 ### File naming conventions
 - Client folders: `03_clients/<snake_case_client_name>/` (e.g., `demo_dental_clinic`).
 - Outreach drafts: `01_sales_pipeline/outreach_drafts/<Lead_ID>_<business_slug>.md`.
-- `01_sales_pipeline/leads_tracker.csv` schema (fixed order, 11 columns): `Lead_ID, Business_Name, Niche, City, Website, Contact_Info, Top_3_Revenue_Leaks, Outreach_Channel, Outreach_Status, Next_Followup_Date, Lead_Type`. `Lead_Type` is **always the last column** and holds either `General_SEO` (scouted by `Run daily`, §5.7) or `Active_Advertiser` (scouted by `Run ads-sales`, §5.11). Both motions write to this one master tracker; no row ever changes its `Lead_Type` after it is logged.
+- `01_sales_pipeline/leads_tracker.csv` schema (fixed order, 11 columns): `Lead_ID, Business_Name, Niche, City, Website, Contact_Info, Top_3_Revenue_Leaks, Outreach_Channel, Outreach_Status, Next_Followup_Date, Lead_Type`. `Lead_Type` is **always the last column** and holds exactly one of **`Paid_Ads`** (`Run ads-sales`), **`SEO_Local`** (`Run seo-sales`), **`Web_Design`** (`Run web-sales`), **`Social_Media`** (`Run social-sales`) or the legacy **`General_SEO`** (rows written before the four-command protocol, §5.11). All motions write to this one master tracker; no row ever changes its `Lead_Type` after it is logged — the sole exception is the documented `Active_Advertiser` → `Paid_Ads` rename in §5.11 Rule 3.
 - Proposals: `01_sales_pipeline/proposals/<client_slug>_proposal_<YYYY-MM-DD>.md`.
 - Contracts: `01_sales_pipeline/proposals/<client_slug>_<document_type>_<YYYY-MM-DD>.md`.
 - Invoices: `01_sales_pipeline/proposals/<Invoice_ID>_<client_slug>.html` (or in client assets when client-specific).
@@ -194,12 +194,14 @@ These rules are mandatory when running this repo in Arena.ai Agent Mode.
 3. `03_brand_qa.md` (review client-facing report/invoice)  
 4. `02_project_manager.md` (close loop)
 
-**D. Active-advertiser sprint (Sales)** — this is the manual version of `Run ads-sales` (§5.11)
-1. `01_ceo_ops.md` (define industry + city/country + offer; read the tracker first so the combination is not a repeat)
-2. `04_lead_scout.md` in **ads-sales mode** (verified active advertisers + live ad-funnel audit + update `leads_tracker.csv` with `Lead_Type=Active_Advertiser`)
-3. `05_sales_closer.md` in **ads-sales mode** (ad-fix outreach quoting the live ad and the landing-page leak)
-4. `03_brand_qa.md` (outreach tone/claims — no guaranteed ROI)
+**D. Service sprint (Sales)** — this is the manual version of the four service commands in §5.11
+1. `01_ceo_ops.md` (define service + industry + city/country + offer; read the tracker first so the combination is not a repeat)
+2. `04_lead_scout.md` in the matching mode — **ads-sales** (`Paid_Ads`), **seo-sales** (`SEO_Local`), **web-sales** (`Web_Design`) or **social-sales** (`Social_Media`) — to qualify leads on that service's own proof standard and append the rows
+3. `05_sales_closer.md` in the same mode (a pitch that quotes the exact ad / search listing / page element / profile gap)
+4. `03_brand_qa.md` (outreach tone/claims — no guaranteed ROI, rankings, reach or conversion lift)
 5. `02_project_manager.md` (log status/next follow-ups)
+
+**E. Rotating daily sprint (Sales)** — the manual version of `Run daily` (§5.7): step 1 of sequence D, where the service is chosen by least-recently-used `Lead_Type` (§5.11 Rule 9) instead of being named in the brief.
 
 ### 5.7 "Run Daily" Command Protocol (permanent)
 
@@ -207,19 +209,19 @@ These rules are mandatory when running this repo in Arena.ai Agent Mode.
 
 **Defaults (if industry/location not specified):** **do not fall back to Bengaluru, and do not work from a fixed niche or country list.** Research the tracker first, then choose **any industry and any city/country in the world** under the **Global Autonomous Rotation Protocol (Section 5.9)** — never repeating the previous run's `Industry + City/Country` pair. All outreach is **English**; pricing is **INR for India, USD everywhere else**. Typing `Run daily [Count] [Industry] in [Location]` is a **manual override** that replaces the rotation for that run (Section 5.9, Rule 4); everything else in this protocol still applies. Use today’s date as `YYYY-MM-DD`.
 
-**Scope — both lead types, always:** `Run daily` is the *shared* sales heartbeat, not a `General_SEO`-only command. The reply scan (step 1) and the due-follow-up pass (step 2) cover **every row in the tracker regardless of `Lead_Type`** — `General_SEO` and `Active_Advertiser` leads are matched, advanced and closed by exactly the same rules. Only the *scouting* step (step 3) is `General_SEO`-specific; `Run ads-sales` (§5.11) is the `Active_Advertiser` scout.
+**Scope — every lead type, always:** `Run daily` is the *shared* sales heartbeat, not a single-service command. The reply scan (step 1) and the due-follow-up pass (step 2) cover **every row in the tracker regardless of `Lead_Type`** — `Paid_Ads`, `SEO_Local`, `Web_Design`, `Social_Media` and legacy `General_SEO` leads are matched, advanced and closed by exactly the same rules. The *scouting* step (step 3) is **also shared**: `Run daily` runs the §5.11 Rule 9 rotation and scouts whichever service type was used least recently, with that type's own hunt standard, pitch and QA.
 
 **Required inputs:** `AGENTS.md`, `00_company_os/prompts/04_lead_scout.md`, `00_company_os/prompts/05_sales_closer.md`, `00_company_os/prompts/03_brand_qa.md`, `00_company_os/packages_pricing.md`, `00_company_os/project_status.md` (its `Run Log` drives the §5.9 rotation read), `01_sales_pipeline/leads_tracker.csv`, `01_sales_pipeline/outreach_drafts/`, connected Gmail (**Inbox, Sent, Drafts and Scheduled**) via Arena.ai/native integrations.
 
 **Pipeline (execute in order, in one run):**
-1. **Check Gmail Inbox & Sent (replies).** Scan connected Gmail Inbox/Sent for replies from **every** lead in `01_sales_pipeline/leads_tracker.csv` — both `General_SEO` and `Active_Advertiser` rows — (match by email/domain/name). For each lead who replied:
+1. **Check Gmail Inbox & Sent (replies).** Scan connected Gmail Inbox/Sent for replies from **every** lead in `01_sales_pipeline/leads_tracker.csv` — every `Lead_Type` (`Paid_Ads`, `SEO_Local`, `Web_Design`, `Social_Media`, legacy `General_SEO`) — (match by email/domain/name). For each lead who replied:
    - Update `Outreach_Status` to `Replied` in `leads_tracker.csv` (preserve other rows) and set `Next_Followup_Date` to the next business follow-up date or leave blank if booking in progress.
    - Draft a warm, personalized reply (email) that acknowledges their response and proposes a 15-minute discovery call with 2-3 time options; save as `01_sales_pipeline/outreach_drafts/<Lead_ID>_<business_slug>_reply_<YYYY-MM-DD>.md` and create a ready-to-send Gmail draft (do not send automatically unless explicitly asked).
 2. **Draft due follow-ups.** For any lead of **either** `Lead_Type` with `Outreach_Status` = `Sent` or `Follow-Up 1` that is confirmed in Gmail `Sent`, whose `Next_Followup_Date` is today or earlier, and who has **not** replied:
    - Run the **Gmail deduplication check (Section 5.8, Rule 2)** for the recipient address and business name first. If an active draft or scheduled email already exists, reuse it — do not create a second draft.
    - Create a Gmail draft for the next follow-up (Follow-Up 1 or Follow-Up 2) using the existing outreach draft in `01_sales_pipeline/outreach_drafts/` (or generate the next follow-up if missing).
    - Update `leads_tracker.csv`: advance status (`Sent` -> `Follow-Up 1`, or `Follow-Up 1` -> `Follow-Up 2`), set next `Next_Followup_Date` (**+3 days after the Follow-Up 1 send**, **+5 days after the Follow-Up 2 send**; close the lead `Lost` / `Not a Fit` after Follow-Up 2 with no reply), and log the action if a Notes column exists (otherwise keep the row consistent). Date arithmetic only starts once the email is confirmed in Gmail `Sent` — never from a draft.
-3. **Scout the leads — 10 by default, or the count the user gave.** This step scouts `General_SEO` leads and writes `Lead_Type=General_SEO`; an ad-verified prospect belongs to §5.11, not here. Use **native web search/browse** to find that many new businesses in the requested industry/location — or, when the command carried no override, in the industry + market pair selected by **Section 5.9** — that have website/SEO leaks (missing local SEO/schema, weak mobile/CTA, no tracking/Meta Pixel, thin service pages, poor GBP activity, no clear funnel). Do **not** use Python for network requests. Record evidence/URLs in the outreach draft/research notes.
+3. **Scout the leads — 10 by default, or the count the user gave — in this run's service.** First choose the service with the **§5.11 Rule 9 rotation** (least recently used `Lead_Type`; never `General_SEO`), then use **native web search/browse** to find that many new businesses in the requested industry/location — or, when the command carried no override, in the industry + market pair selected by **Section 5.9** — that qualify on that service's own standard (§5.11 Rule 1) and carry 2-3 quoted gaps from its taxonomy (§5.11 Rule 2). A manual `Run <service>-sales` command does not need to wait its turn. Do **not** use Python for network requests. Record evidence/URLs in the outreach draft/research notes, and write the chosen service and its rotation reason in the summary.
    - **Deduplicate before you draft.** Every candidate must pass the **3-point check (Section 5.8, Rule 1)** — normalized root domain, last-10-digit phone, fuzzy business name + city — against all existing rows regardless of status. A match is skipped immediately and replaced with a different business; the skipped candidate, the matched `Lead_ID` and the matched point go into the research note. Ten leads means ten *unique* leads, not ten attempts — and the same holds for any count the user requested.
 4. **Create new outreach & Gmail drafts.** For each of the new leads (10 unless a count was given):
    - Append to `01_sales_pipeline/leads_tracker.csv` with next `LEAD-###` IDs, concrete Top 3 Revenue Leaks, `Outreach_Status=New` then `Drafted` (or `Sent` only once the email is confirmed in Gmail `Sent`; drafting = not sent), and leave `Next_Followup_Date` empty until a real send. Write `Niche` as the vertical and `City` as `City, Country` for any non-Indian market (e.g. `Austin, USA`); existing single-city rows such as `Bengaluru` are read as India and are never rewritten.
@@ -240,7 +242,7 @@ These rules are mandatory when running this repo in Arena.ai Agent Mode.
 
 ### 5.8 Zero-Duplicate & Scheduled-Email Protocol (permanent)
 
-This protocol applies to **every** sales run — `Run daily`, `Run ads-sales`, a manual sales sprint, or a one-off lead request — and is enforced by `04_lead_scout.md` and `05_sales_closer.md`. It is **`Lead_Type`-agnostic**: the `General_SEO` and `Active_Advertiser` teams share one dedup base, so an ad-active business may not be logged if it already exists as an SEO lead, and vice versa. A run that skips these checks is invalid and must be redone. Section 5.8 overrides any conflicting wording elsewhere in this repo.
+This protocol applies to **every** sales run — `Run daily`, `Run ads-sales`, `Run seo-sales`, `Run web-sales`, `Run social-sales`, a manual sales sprint, or a one-off lead request — and is enforced by `04_lead_scout.md` and `05_sales_closer.md`. It is **`Lead_Type`-agnostic**: all five types share one dedup base, so a business already logged as an SEO or web-design lead may not be added again by the ads or social motion, and vice versa. A run that skips these checks is invalid and must be redone. Section 5.8 overrides any conflicting wording elsewhere in this repo.
 
 #### Rule 1 — 3-point lead deduplication (before any row is logged)
 
@@ -254,7 +256,7 @@ Before appending a prospect to `01_sales_pipeline/leads_tracker.csv`, compare it
 
 - **If any one point matches, the prospect is a duplicate.** Skip it immediately and scout a different business. Do not "add one more row anyway", and do not lower the bar to reach the requested count (10 by default).
 - **Status is irrelevant.** A `Lost` clinic from six months ago still blocks the same domain, phone number and name+city.
-- **`Lead_Type` is irrelevant.** The check runs across every row of both motions. `Run ads-sales` must clear the same three points against `General_SEO` rows, and `Run daily` against `Active_Advertiser` rows — a business is pitched once, by one team, whichever motion found it.
+- **`Lead_Type` is irrelevant.** The check runs across every row of every motion. `Run seo-sales` must clear the same three points against `Paid_Ads`, `Web_Design`, `Social_Media` and `General_SEO` rows, and every other command against it — a business is pitched once, by one motion, whichever command found it first.
 - **Record the evidence.** In the research note, log: candidate → matched `Lead_ID` → which point matched (a/b/c) → action (`skipped`, replaced by X). This is the audit trail proving the check ran.
 - **Never mutate history to make room.** Do not delete, merge, renumber or overwrite an existing row, and never reuse a `LEAD-###` ID.
 - A lead with no website and no phone number (walk-in or DM-only prospect) must still pass point (c) before being logged.
@@ -289,7 +291,7 @@ Before creating a cold-email, follow-up or reply draft, search the connected Gma
 
 ### 5.9 Global Autonomous Rotation Protocol (permanent, unrestricted)
 
-Applies whenever `Run daily` **or** `Run ads-sales` is typed **without** an industry and location (the same rotation serves both motions — see §5.11). It decides *who* the Sales Department targets, in *which* country, in *what* currency, and prescribes that every word of outreach is English. It never relaxes Section 5.8 — the 3-point lead dedup, the Gmail dedup and the draft-is-not-a-send rules run in full on every run. Section 5.9 supersedes any older "default to Bengaluru", fixed-niche-pool or fixed-country-pool wording anywhere in this repo.
+Applies whenever `Run daily`, `Run ads-sales`, `Run seo-sales`, `Run web-sales` or `Run social-sales` is typed **without** an industry and location (the same rotation serves all five commands — see §5.11). It decides *who* the Sales Department targets, in *which* country, in *what* currency, and prescribes that every word of outreach is English. It never relaxes Section 5.8 — the 3-point lead dedup, the Gmail dedup and the draft-is-not-a-send rules run in full on every run. Section 5.9 supersedes any older "default to Bengaluru", fixed-niche-pool or fixed-country-pool wording anywhere in this repo.
 
 #### Rule 1 — Read the history before choosing anything
 
@@ -345,7 +347,8 @@ Applies whenever `Run daily` **or** `Run ads-sales` is typed **without** an indu
 
 #### Rule 4 — Manual override wins (count, industry, location)
 
-- **Forms accepted:** `Run daily`, `Run daily in [Location]`, `Run daily [Industry] in [Location]`, `Run daily [Count] [Industry] in [Location]` — e.g. `Run daily 10 law firms in Toronto`, `Run daily 10 dental clinics in Bengaluru`, `Run daily 25 SaaS companies in Berlin`.
+- **Forms accepted:** `Run daily`, `Run daily in [Location]`, `Run daily [Industry] in [Location]`, `Run daily [Count] [Industry] in [Location]` — and the same four forms for each service command: `Run ads-sales …`, `Run seo-sales …`, `Run web-sales …`, `Run social-sales …`. Examples: `Run daily 10 law firms in Toronto`, `Run web-sales 10 dental clinics in Bengaluru`, `Run ads-sales 10 medspas in Austin`, `Run social-sales 15 boutique hotels in Lisbon`.
+- **A service command is itself an override** of the *service* dimension only — the industry/location rotation still applies when the command carries no industry/location.
 - When the user specifies a count, industry or location, **use exactly what was asked**. The rotation stands down for that run.
 - **Default count is 10 leads per run** whenever no count is given — automatically or on override.
 - An override still runs **every** Section 5.8 check, the `03_brand_qa.md` gate, the English-only rule and the dual-currency rule.
@@ -359,6 +362,10 @@ Applies whenever `Run daily` **or** `Run ads-sales` is typed **without** an indu
 - The batch research note opens with: coverage read (last pair, last 5 industries/countries), the pair chosen and why, the pairs rejected as recent, and the currency/tier mapping applied.
 - Each outreach draft header records: `Market/Country`, `Currency`, `Language: English`, `Send window`, and `Local compliance basis`.
 - If Gmail or web research is unavailable, still pick and log the rotation slot, complete the file-based steps, and report the blocker — an incomplete run beats a repeated market.
+
+#### Rule 6 — `Run daily` also rotates the **service** (`Lead_Type`)
+
+`Run daily` with no service named does not default to one motion forever. After the reply/follow-up pass it selects the service with the **least recently used `Lead_Type`**, as specified in **§5.11 Rule 9** (which is the single source of truth for the algorithm, its tie-break order and its audit line). `General_SEO` is legacy and is never selected. An explicit service command (`Run seo-sales`, `Run web-sales`, …) runs immediately and counts as that type's most recent run.
 
 ---
 
@@ -393,41 +400,57 @@ Applies whenever `Run daily` **or** `Run ads-sales` is typed **without** an indu
 
 ---
 
-### 5.11 "Run ads-sales" Command Protocol (permanent)
+### 5.11 Service-Specific Outbound Sales Commands (permanent)
 
-**Trigger:** When the user types `Run ads-sales`, `Run ads-sales in [Location]`, `Run ads-sales [Industry] in [Location]`, or `Run ads-sales [Count] [Industry] in [Location]` (e.g. `Run ads-sales 10 dentists in Dubai`), execute the **active-advertiser** Sales pipeline in **one single run, without asking for confirmation**. Default is **10 verified active advertisers per run**; a stated count always wins. This is the second sales motion and it lives beside `Run daily` (§5.7) — it never replaces it, and both write to the same master tracker.
+**One tracker, four scouts, four pitches.** The Sales Department sells four distinct services, so outbound runs as **four service-specific commands** instead of one generic motion. All four share the master tracker, the §5.8 duplicate base, the reply/follow-up heartbeat, English-only copy, dual INR/USD pricing and the §5.9 global rotation. They differ only in **who qualifies** (the hunt signal), **what counts as evidence** and **what is being pitched**.
 
-**What makes this motion different:** `Run daily` finds businesses with *organic* leaks (SEO, site, funnel, tracking). `Run ads-sales` finds businesses that are **already spending money on paid ads today** and are losing part of it in the hand-off between the ad and the landing page. The prospect has already agreed that paid acquisition matters; the pitch is a funnel-efficiency fix, not "you should try ads".
+| Command | `Lead_Type` | Service pitched | Hunt signal — what makes the business a lead | Public evidence used |
+|---|---|---|---|---|
+| `Run ads-sales` | **`Paid_Ads`** | **Paid Ads & Funnel Optimization** | A verifiably **live** Meta or Google ad whose click lands on a slow generic homepage, a broken form or a weak funnel | Meta Ad Library · Google Ads Transparency Center · an observed sponsored placement |
+| `Run seo-sales` | **`SEO_Local`** | **Local & Technical SEO** | Poor Google Search/Maps visibility or a neglected Google Business Profile: missing posts, unanswered reviews, weak titles/meta, no local schema | Google Search results · Google Maps listing · the Google Business Profile · the page source (`<title>`, meta description, schema markup) |
+| `Run web-sales` | **`Web_Design`** | **Website / Landing Page revamp** | An active business whose site is outdated or visibly broken: `#` links, placeholder/Lorem Ipsum copy, no appointment or lead form, non-responsive mobile layout, dead pages | The site itself, page by page, on a checked date |
+| `Run social-sales` | **`Social_Media`** | **Monthly Social Media & Carousel Content Engine** | An Instagram, Facebook or LinkedIn profile that is inactive (no post in 30+ days), visually inconsistent, or missing a booking/lead link | The public profile grid, post dates, bio/website link, contact button |
 
-**Defaults (if industry/location not specified):** no fixed niche or country list. Run the coverage read in §5.9 Rule 1 against **both** `Lead_Type` values and the `Run Log`, then pick **any industry and any city/country in the world** whose last run is older than the last 5 runs, preferring combinations never used. English-only outreach; **INR for India, USD everywhere else**. A stated count/industry/location is a manual override (§5.11 Rule 5).
+`General_SEO` is retained as a **legacy** `Lead_Type` for the rows written before this protocol and for a general organic-leak lead that fits none of the four services. The automatic rotation never selects it; it still blocks duplicates like every other row.
 
-**Required inputs:** `AGENTS.md`, `00_company_os/prompts/04_lead_scout.md` (ads-sales mode), `00_company_os/prompts/05_sales_closer.md` (ads-sales mode), `00_company_os/prompts/03_brand_qa.md`, `00_company_os/packages_pricing.md`, `00_company_os/project_status.md` (Run Log drives the rotation read), `01_sales_pipeline/leads_tracker.csv`, `01_sales_pipeline/outreach_drafts/`, connected Gmail (**Inbox, Sent, Drafts, Scheduled**), plus the public ad libraries below. Use **native web search/browse only** — never Python network calls, never a logged-in ad account, never a scraping tool.
+**Triggers (identical across all four commands):** `Run <command>`, `Run <command> in [Location]`, `Run <command> [Industry] in [Location]`, `Run <command> [Count] [Industry] in [Location]` — e.g. `Run web-sales 10 dental clinics in Bengaluru`, `Run ads-sales 10 medspas in Austin`, `Run social-sales 15 boutique hotels in Lisbon`. Each runs in **one pass, without asking for confirmation**, and defaults to **10 new leads**; a stated count always wins.
 
-**Ad-verification sources (public only):**
-- **Meta Ad Library** (`facebook.com/ads/library`) — search the business page; the ad must show as **Active** at the time of the check.
-- **Google Ads Transparency Center** (`adstransparency.google.com`) — advertiser entry with live creative.
-- **Sponsored search results** — a paid placement observed for the business's own search term, with the query, market and date recorded.
-- **Other public libraries** where the market uses them (TikTok Creative Center, LinkedIn Ad Library, X ads transparency) — same standard.
+**Defaults (no industry/location given):** no fixed niche or country list. Run the §5.9 Rule 1 coverage read against **every** `Lead_Type` and the `Run Log`, then pick any industry and any city/country in the world that is not a repeat of the last 5 runs. English-only outreach; **INR for India, USD everywhere else**.
 
-**Pipeline (execute in order, in one run):**
-1. **Reply scan and due follow-ups — for every lead, both types.** Run §5.7 steps 1 and 2 exactly as written. `Run ads-sales` must never lose a warm thread: `General_SEO` and `Active_Advertiser` rows are both matched, advanced and closed by the same §5.8 Rule 3 arithmetic.
-2. **Rotation read, then choose the industry + market.** Execute §5.9 Rule 1 (tracker coverage by `Niche`/`City`, both `Lead_Type` values, plus the `Run Log`), write the coverage read at the top of the run's audit note, then pick the pair. A market already worked by `Run daily` still counts as covered when the industry is the same.
-3. **Verify active advertising before anything else.** A candidate only qualifies if **at least one of its ads is verifiably live today** (Rule 1). No verifiable live ad → the candidate is dropped, not "assumed to advertise". Capture, per lead: platform, advertiser/page name, ad-library link or observed-query, the ad's headline/primary text or creative description, and the date checked.
-4. **Audit the live ad funnel.** Click the ad's destination URL and audit what a paid click actually lands on (Rule 2). Record **2-3 concrete money-wasting leaks** with the destination URL quoted exactly. Do not audit the brand's whole site — audit the ad → landing page → conversion hand-off.
-5. **Deduplicate.** Run the §5.8 Rule 1 three-point check (normalised root domain, last-10-digit phone, fuzzy business name + city) against **every row of both `Lead_Type` values, in every status**, and the §5.8 Rule 2 Gmail check by address and business name. A match is skipped and replaced within the same industry and market.
-6. **Log the rows.** Append with the next unused `LEAD-###`: `Lead_Type = Active_Advertiser`, `Niche` = the industry, `City` = `City, Country` outside India, `Top_3_Revenue_Leaks` = the ad-funnel findings (each prefixed with the leak type), `Outreach_Channel` = the channel plan (e.g. `Email + LinkedIn (Meta Ads)`), `Outreach_Status = New` then `Drafted`, `Next_Followup_Date` empty. Never rewrite an existing row and never change an existing row's `Lead_Type`.
-7. **Write outreach and run QA.** `05_sales_closer.md` in ads-sales mode: short, direct, English-only cold email, WhatsApp draft (India, one-to-one only), LinkedIn note, and 2 follow-ups that quote **the exact live ad and the exact landing-page leak**. Then `03_brand_qa.md` — a PASS is required before any draft is created.
-8. **Create Gmail drafts.** One ready-to-send draft per lead that publishes an email address (subject/body from the outreach file, one currency, opt-out line, standard sign-off), after the §5.8 Rule 2 check. No published address → LinkedIn-first, and **no invented address**. Never auto-send.
-9. **Commit and summarise.** Commit with `Run ads-sales: <industry> <market> YYYY-MM-DD`, then report: **(a)** who replied, **(b)** how many follow-up drafts are waiting, **(c)** the new `Active_Advertiser` leads with their ad platform and the leak each was pitched on.
+**Required inputs:** `AGENTS.md`, `00_company_os/prompts/04_lead_scout.md` (the motion's mode), `00_company_os/prompts/05_sales_closer.md` (the same mode), `00_company_os/prompts/03_brand_qa.md`, `00_company_os/packages_pricing.md`, `00_company_os/project_status.md` (the `Run Log` drives the rotation read), `01_sales_pipeline/leads_tracker.csv`, `01_sales_pipeline/outreach_drafts/`, connected Gmail (**Inbox, Sent, Drafts, Scheduled**), plus the motion's public evidence sources below. Use **native web search/browse only** — never Python network calls, never a logged-in ad or analytics account, never a scraping tool.
 
-**Rule 1 — Verified-active threshold (nothing is assumed).**
-- Qualifies: an ad marked **Active** in a public library at check time, **or** a sponsored placement observed for that advertiser in that market on that date.
-- Does **not** qualify: "they probably run ads", a page that merely *has* a Facebook page, an ad library entry for a different country's page, an ad that stopped (log it as a `General_SEO` candidate through §5.7 instead, if it is otherwise qualified), or a competitor's ad naming them.
-- If the ad library cannot be reached for that market, say so in the note and drop the candidate — never substitute a guess for the proof.
-- Every lead's evidence is re-verified on the day the draft is created. An ad that has stopped by then is reported, and the outreach is re-framed to the funnel issue rather than "your live ad".
+**Evidence sources by motion (public only):**
+- **`Paid_Ads`** — Meta Ad Library (`facebook.com/ads/library`, ad must show **Active** at check time) · Google Ads Transparency Center (`adstransparency.google.com`) · a sponsored placement observed for the business's own search term (record the query, market and date) · TikTok Creative Center / LinkedIn Ad Library / X ads transparency where the market uses them.
+- **`SEO_Local`** — Google Search results for the business's money term in its own city · Google Maps / Business Profile (posts, review replies, category, hours, photos) · page source for `<title>`, meta description, H1, LocalBusiness/Service schema, NAP consistency, `robots`/canonical cues · Search Console data only if the client shares it (never assumed).
+- **`Web_Design`** — the live site: navigation, CTAs, forms, footer, mobile rendering cues, placeholder copy, `#` anchors, 404s, dated copyright, HTTP/HTTPS and certificate state, visible load behaviour.
+- **`Social_Media`** — the public Instagram/Facebook/LinkedIn profile: last post date, posting cadence, grid consistency, bio link, contact button, highlights, whether captions/creative look templated or abandoned.
 
-**Rule 2 — The money-wasting leak taxonomy (pick 2-3, quoted, never invented).**
-| Leak type | What it looks like |
+**Pipeline (execute in order, in one run, for whichever command was typed):**
+1. **Reply scan and due follow-ups — for every lead, every `Lead_Type`.** Run §5.7 steps 1 and 2 exactly as written. A service run must never lose a warm thread: `Paid_Ads`, `SEO_Local`, `Web_Design`, `Social_Media` and legacy `General_SEO` rows are matched, advanced and closed by the same §5.8 Rule 3 arithmetic.
+2. **Rotation read, then choose the industry + market.** Execute §5.9 Rule 1 (tracker coverage by `Niche`/`City` across all types, plus the `Run Log`), write the coverage read at the top of the run's audit note, then pick the pair. A market already worked by another motion still counts as covered when the industry is the same.
+3. **Qualify candidates on the motion's own proof standard (Rule 1).** No proof of the specific signal → the candidate is dropped, never "assumed". Capture the evidence per lead, in the form the motion's table requires.
+4. **Audit the specific gap (Rule 2 taxonomy).** Record **2-3 concrete, quoted, money-losing gaps** from the motion's own taxonomy, each tied to the exact URL (or profile URL) where it was observed.
+5. **Deduplicate.** Run the §5.8 Rule 1 three-point check against **every row of every `Lead_Type`, in every status**, plus the §5.8 Rule 2 Gmail check by address and business name. A match is skipped and replaced inside the same industry and market.
+6. **Log the rows.** Append with the next unused `LEAD-###`: `Lead_Type` = the motion's type (Rule 3), `Niche` = the industry, `City` = `City, Country` outside India, `Top_3_Revenue_Leaks` = the findings with each leak type as a prefix, `Outreach_Channel` = the channel plan including the platform (e.g. `Email + LinkedIn (Meta Ads)`, `Email + LinkedIn (Google Maps)`), `Outreach_Status = New` then `Drafted`, `Next_Followup_Date` empty. Never rewrite an existing row and **never change an existing row's `Lead_Type`**.
+7. **Write outreach and run QA.** `05_sales_closer.md` in the same mode: short, direct, English-only cold email, WhatsApp only where it is lawful (India, one-to-one), LinkedIn note, and two follow-ups that quote **the exact observed defect**. Then `03_brand_qa.md` — a PASS is required before any draft is created.
+8. **Create Gmail drafts.** One ready-to-send draft per lead that publishes an email address (subject/body from the outreach file, one currency, opt-out line, standard sign-off), after the §5.8 Rule 2 check. No published address → LinkedIn-first or page-only, and **no invented address**. Never auto-send.
+9. **Commit and summarise.** Commit with `Run <command>: <industry> <market> YYYY-MM-DD`, then report **(a)** who replied, **(b)** how many follow-up drafts are waiting, **(c)** the new leads with their `Lead_Type`, the platform/source the evidence came from, and the gap each was pitched on.
+
+**Rule 1 — Qualification standards (nothing is assumed).** A candidate qualifies only on the motion's own live evidence:
+
+| Motion | Qualifies | Does **not** qualify |
+|---|---|---|
+| `Paid_Ads` | An ad marked **Active** in a public library at check time, or a sponsored placement observed for that advertiser, in that market, on that date | "They probably run ads"; a page that merely has a Facebook page; an ad library entry for a different country's page; an ad that has stopped; a competitor's ad naming them |
+| `SEO_Local` | A demonstrated visibility gap: the business missing from the local pack/maps results for its own money term, **or** a GBP with no posts, unanswered reviews or wrong categories/hours, **or** source-level defects (no/missing title or meta description, no LocalBusiness schema, duplicate/contradictory NAP) | "Their SEO looks weak"; a ranking claim without the query, city and date recorded; anything derived from a paid rank-tracking tool's proprietary score |
+| `Web_Design` | At least two observable site defects from Rule 2's list, each with the exact URL and the exact element | "The design feels dated"; a site that is merely plain but functional; a Wix/Shopify template used well; an opinion about colours |
+| `Social_Media` | A profile with a visible last-post date 30+ days old, **or** an abandoned/inconsistent grid, **or** no link/booking path in the bio, on a business that is otherwise trading | A profile whose post dates cannot be seen; a small but active account; "not enough followers"; a personal profile that is not the business's |
+
+- Every lead's evidence is **re-verified on the day the draft is created**. Evidence that has changed by then is reported, and the outreach is re-framed to the standing gap rather than the vanished one.
+- If the evidence source is unreachable for that market, say so in the note and drop the candidate — never substitute a guess for the proof.
+
+**Rule 2 — The gap taxonomy per motion (pick 2-3, quoted, never invented).**
+
+| `Paid_Ads` leak type | What it looks like |
 |---|---|
 | **`No dedicated landing page`** | The ad sends paid clicks to the homepage or a generic service hub instead of a page that mirrors the ad's promise |
 | **`Message-match break`** | The ad promises one thing (offer, price, audience, location) and the destination says something else |
@@ -438,30 +461,69 @@ Applies whenever `Run daily` **or** `Run ads-sales` is typed **without** an indu
 | **`Mobile / speed break`** | Paid traffic goes to a page that is unusable on a phone or visibly slow |
 | **`Dead or mismatched links`** | Anchor CTAs pointing at `#`, a booking button to a page that does not exist, a location page for the wrong city |
 
-**Rule 3 — Dedup spans both motions.** The §5.8 Rule 1 three-point check is run against **all** rows: a business already in the tracker as `General_SEO` may not be added as `Active_Advertiser` (update nothing, log the skip), and the reverse holds. Ten advertisers means ten unique businesses, not ten attempts.
+| `SEO_Local` gap type | What it looks like |
+|---|---|
+| **`Missing from local pack`** | The business does not appear in the Maps/local results for its own service + city, while named competitors do (record the query, city and date) |
+| **`Unclaimed or thin GBP`** | No posts, no photos, unanswered reviews, wrong or missing category, hours, service area or attributes |
+| **`Weak title/meta`** | Missing, duplicated or keyword-empty `<title>` and meta description on the pages that should rank |
+| **`No local schema`** | No `LocalBusiness`/`Service`/`FAQ` structured data, or schema that contradicts the visible NAP |
+| **`NAP inconsistency`** | Name, address or phone differ between the site, the GBP and the citations |
+| **`No location/service page`** | One homepage carrying every city and service, with no dedicated page per service or area |
+| **`Thin content / no internal links`** | Service pages with a paragraph and no supporting pages, FAQ, proof or internal linking |
 
-**Rule 4 — Status and dates.** Rows are `New` → `Drafted`. `Sent` and `Next_Followup_Date` appear only after a Gmail `Sent` confirmation (§5.8 Rule 3): Follow-Up 1 = send + 3 days, Follow-Up 2 = Follow-Up 1 + 5 days, closed `Lost` / `Not a Fit` after Follow-Up 2 with no reply. Advertising status is not a CRM status — never write an ad-library state into `Outreach_Status`.
+| `Web_Design` defect type | What it looks like |
+|---|---|
+| **`Broken or dead links`** | Navigation, footer or CTA anchors pointing at `#`, `href=""`, a 404, or a page that no longer exists |
+| **`Placeholder content`** | Lorem Ipsum, "Your text here", stock demo copy, an unfinished section, a dated copyright line |
+| **`No lead path`** | No appointment/booking/contact form, or a form that cannot be reached in one click from the page the visitor lands on |
+| **`Mobile break`** | Fixed-width layout, text that overflows, tap targets that collide, a menu that cannot be opened |
+| **`Outdated build`** | Visible legacy markup/plugins, mixed-content warnings, an expired/misconfigured certificate, pages that render unstyled |
+| **`Unclear offer / CTA`** | No above-the-fold statement of what the business does for whom, or five competing buttons with no primary action |
+| **`Trust gap`** | No address, hours, team, credentials or proof anywhere on the page a stranger lands on |
 
-**Rule 5 — Manual override wins.** `Run ads-sales [Count] [Industry] in [Location]` uses the exact count, industry and location; the rotation stands down for that run, and every §5.8 check, the QA gate, English-only and the dual-currency rule still apply. If the override repeats the previous run's pair, run it as asked and note the repetition once. Log it as `Trigger: manual override — Run ads-sales <count> <industry> in <location>`.
+| `Social_Media` gap type | What it looks like |
+|---|---|
+| **`Dormant profile`** | Last post 30+ days old (record the date), or a cadence that stopped after a launch |
+| **`Inconsistent grid`** | Mixed formats, fonts, colours and captions with no recognisable template or series |
+| **`No booking path`** | No bio link, a dead or homepage-only link, no contact button, no highlighted offer |
+| **`No conversion content`** | Only reposted flyers or stock images — no carousels, before/after, testimonials, offer posts or reels |
+| **`Unanswered engagement`** | Comments and DMs visibly unanswered, or reviews/recommendations ignored |
+| **`Profile drift`** | Bio, category, hours or location contradict the website, or the handle is a personal account instead of the business |
 
-**Rule 6 — Outreach content rules for this motion.**
-- Quote **the prospect's own live ad** (headline, primary text or creative) and **the exact destination page** — the reader must recognise their own campaign in the first two lines.
-- Explain the mechanism, not a promise: "the ad promises X, the landing page delivers Y, so the click has no next step" beats any percentage claim.
-- **Banned:** guaranteed ROI, guaranteed CPA/ROAS improvement, "we'll cut your ad spend by X%", invented benchmark numbers, claims about their account performance (never seen, never knowable), and any suggestion that their agency is incompetent.
-- Keep it short and direct — this buyer is already spending money and reads on a phone.
-- Same three-leak discipline as `Run daily`: no generic "your ads could be better".
-- Currency: **INR for Indian advertisers, USD everywhere else**; one currency per file. Language: **English only**.
-- Drafts only. Never send, never schedule a send, never touch an ad account, never spend money.
+**Rule 3 — One row, one motion, one `Lead_Type`.** `Run ads-sales` writes `Paid_Ads`, `Run seo-sales` writes `SEO_Local`, `Run web-sales` writes `Web_Design`, `Run social-sales` writes `Social_Media`, and a legacy/general organic-leak run writes `General_SEO`. A business is pitched **once, by one motion**: if it already exists in the tracker under **any** type — including `General_SEO` and including a closed row — the candidate is a duplicate, the skip is logged with the matched `Lead_ID` and matched point, and nothing is added. Ten leads means ten unique businesses, not ten attempts. The historical `Active_Advertiser` value was renamed **`Paid_Ads`** in this protocol; the rename is the only permitted change to an existing row's type.
+
+**Rule 4 — Status and dates.** Rows are `New` → `Drafted`. `Sent` and `Next_Followup_Date` appear only after a Gmail `Sent` confirmation (§5.8 Rule 3): Follow-Up 1 = send + 3 days, Follow-Up 2 = Follow-Up 1 + 5 days, closed `Lost` / `Not a Fit` after Follow-Up 2 with no reply. Evidence status is not a CRM status — never write an ad-library state, a Maps rank or a last-post date into `Outreach_Status`.
+
+**Rule 5 — Manual override wins.** `Run <command> [Count] [Industry] in [Location]` uses the exact count, industry and location; the rotation stands down for that run, and every §5.8 check, the QA gate, English-only and the dual-currency rule still apply. If the override repeats the previous run's pair, run it as asked and note the repetition once. Log it as `Trigger: manual override — Run <command> <count> <industry> in <location>`. When an override names an industry/location but **no** service (`Run daily 10 dental clinics in Bengaluru`), the service is chosen by the Rule 9 rotation.
+
+**Rule 6 — Outreach content rules, per motion.**
+- **All motions:** quote the prospect's own observed defect and the exact place it was seen — the reader must recognise their own business in the first two lines. Explain the mechanism, never a promise.
+- **`Paid_Ads`:** quote the ad line and the destination defect. **Banned:** guaranteed ROI/CPA/ROAS, "we'll cut your ad spend by X%", invented benchmarks, claims about their ad-account performance, any suggestion their agency is incompetent.
+- **`SEO_Local`:** quote the search term, city and date plus what is (or is not) visible — e.g. "a search for *emergency plumber Leeds* today shows four competitors in the local pack and not your listing". **Banned:** guaranteed rankings or traffic, "you're on page 4" unless the query, city and date are stated, invented search volumes, claims about their Search Console.
+- **`Web_Design`:** name the exact page and element — "the *Book Now* button in the header of /services/ points at `#`". **Banned:** opinions dressed as facts ("dated", "ugly"), claims that the site is insecure without the observed evidence, guarantees of conversion lift.
+- **`Social_Media`:** name the profile, the last-post date and the specific gap — "your last Instagram post is 12 August 2026 and the bio has no link". **Banned:** guarantees of reach or follower growth, judgement about their audience, claims about private insights, "your content is bad".
+- Keep every message short and direct — these buyers read on a phone.
+- Same three-gap discipline everywhere: no generic "your marketing could be better".
+- Currency: **INR for Indian businesses, USD everywhere else**; one currency per file. Language: **English only**.
+- Drafts only. Never send, never schedule a send, never touch an ad account, never publish, never spend money.
 
 **Rule 7 — Compliance and platform ethics.**
-- Public ad libraries and public landing pages only. No logged-in scraping, no bypassing consent walls or bot protection, no collecting personal data of ad account staff, no PII beyond business contact details a business publishes itself.
+- Public sources only: public ad libraries, public search results, public Maps listings, public pages and public social profiles. No logged-in scraping, no bypassing consent walls or bot protection, no collecting personal data of employees, no PII beyond business contact details a business publishes itself.
+- **No review manipulation and no fabricated observation.** Reading a public review is fine; writing, gating or soliciting reviews is out of scope. Never screenshot or quote a private DM or a hidden profile.
 - Per-market sending rules apply exactly as in §5.9 Rule 3 (CAN-SPAM, UK PECR/GDPR, CASL, Spam Act, PDPA, EU GDPR legitimate interest, one-to-one WhatsApp only in India). Record the basis in every draft header, with the recipient-local send window.
-- Ad-category exclusions are legal/platform-based only (prohibited categories: unlicensed gambling/crypto, adult, weapons, tobacco, unlicensed financial or medical claims). Log the skip and replace it.
+- **No cold DM** on Instagram, Facebook, LinkedIn or WhatsApp where the platform's terms or the market's rules forbid unsolicited contact: those profiles are **evidence sources**, and the pitch goes by email or a LinkedIn connection request.
+- Exclusions are legal/platform-based only (prohibited categories: unlicensed gambling/crypto, adult, weapons, tobacco, unlicensed financial or medical claims). Log the skip and replace it.
 
-**Rule 8 — Audit trail and handoff.**
-- Batch audit note: `01_sales_pipeline/outreach_drafts/_ad_audit_<industry>_<city>_<YYYY-MM-DD>.md` — coverage read, chosen pair and rejected pairs, per-lead ad evidence (platform, advertiser name, library link or observed query, ad copy quoted, destination URL, leaks), dedup log, currency/tier mapping, and the Gmail draft IDs.
-- One `Run Log` row per run in `project_status.md`: industry + market, advertiser count, currency, rotation slot or `manual override`, and the note that the run used the ads-sales motion.
-- If a public ad library is unreachable, still complete the file-based steps for the leads whose ads were verified, and report the blocker rather than lowering the proof threshold.
+**Rule 8 — Audit trail and handoff.** One batch note per run: `01_sales_pipeline/outreach_drafts/_<motion>_audit_<industry>_<city>_<YYYY-MM-DD>.md`, where `<motion>` is `ad` (`Paid_Ads`), `seo` (`SEO_Local`), `web` (`Web_Design`), `social` (`Social_Media`), or `lead` for a legacy `General_SEO` run. Each note carries: coverage read, chosen pair and rejected pairs, the ten leads with their evidence (source, exact quote/URL, date checked), the dedup log, the currency/tier mapping, and the Gmail draft IDs. One `Run Log` row per run in `project_status.md`: industry + market, lead count, `Lead_Type`, currency, rotation slot or `manual override`. If an evidence source is unreachable, complete the file-based steps for the leads already verified and report the blocker rather than lowering the proof standard.
+
+**Rule 9 — `Run daily` is the master rotation.** `Run daily` always runs step 1 (reply scan) and step 2 (due follow-ups) across **all** leads, then picks the service to scout by **least recently used `Lead_Type`** (§5.9 Rule 6) and runs that motion's scout, pitch, QA and draft steps unchanged:
+1. Compute, per `Lead_Type` (`Paid_Ads`, `SEO_Local`, `Web_Design`, `Social_Media`), the date of its **most recent run** from the `Run Log` and its newest `LEAD-###` batch in the tracker. `General_SEO` is excluded from selection (legacy only).
+2. Scout the type with the **oldest** last-run date. A type that has **never** been run outranks every type that has.
+3. Tie-break, deterministically: `Paid_Ads` → `SEO_Local` → `Web_Design` → `Social_Media` (the order this section lists them), then the §5.9 Rule 2 selection order for the industry/market pair.
+4. The chosen motion's `Lead_Type` is written to the new rows, and the summary states which service was selected and why (`least recently used: <type>, last run <date>`).
+5. A manual service command (`Run seo-sales`, etc.) does **not** have to wait its turn — an explicit command always wins, and it still counts as that type's most recent run.
+
+**Rule 10 — Existing-row protection.** No run may delete, merge, renumber, rewrite or re-type an existing row, with the single exception of the documented `Active_Advertiser` → `Paid_Ads` rename performed when this protocol was introduced. `General_SEO` rows keep their type forever; they are still scanned for replies, still receive due follow-ups, and still block duplicates.
 
 ---
 
@@ -473,7 +535,7 @@ A task is done only when:
 - [ ] Output follows the relevant prompt's format and rules.
 - [ ] QA was run for client-facing work and PASS was recorded.
 - [ ] `project_status.md` (or equivalent tracker) reflects the final status.
-- [ ] Any new or changed lead row carries the correct `Lead_Type` (`General_SEO` / `Active_Advertiser`), and the row is in the single master tracker.
+- [ ] Any new or changed lead row carries the correct `Lead_Type` (`Paid_Ads` / `SEO_Local` / `Web_Design` / `Social_Media` / legacy `General_SEO`), and the row is in the single master tracker.
 - [ ] No secrets/PII were added unnecessarily.
 - [ ] Any assumptions/TBD items are explicitly listed.
 
@@ -485,10 +547,13 @@ A task is done only when:
 
 | Command | What runs | Protocol |
 |---|---|---|
-| `Run daily` | Full sales pipeline: reply scan → due follow-ups → **10 new leads in a fresh industry + country chosen from history** → outreach drafted in English, priced in the client's currency → QA → Gmail drafts | §5.7 + §5.9 |
-| `Run daily [Count] [Industry] in [Location]` | Same pipeline with your exact count, industry and location (e.g. `Run daily 10 law firms in Toronto`) | §5.9 Rule 4 |
-| `Run ads-sales` | Ad-leak pipeline: reply scan → due follow-ups (all lead types) → **10 verified active advertisers in a fresh industry + country** → live ad-funnel audit (2-3 money-wasting leaks) → ad-fix outreach in English, priced in the client's currency → QA → Gmail drafts | §5.11 + §5.9 |
-| `Run ads-sales [Count] [Industry] in [Location]` | Same ad-leak pipeline with your exact count, industry and location (e.g. `Run ads-sales 10 dentists in Dubai`) | §5.11 Rule 5 |
+| `Run daily` | **Master rotation**: reply scan → due follow-ups (all lead types) → pick the least-recently-used service (`Paid_Ads` / `SEO_Local` / `Web_Design` / `Social_Media`) → **10 new leads in a fresh industry + country** → that service's pitch in English, priced in the client's currency → QA → Gmail drafts | §5.7 + §5.11 Rule 9 + §5.9 |
+| `Run daily [Count] [Industry] in [Location]` | Same pipeline with your exact count, industry and location; the service is still chosen by the rotation (e.g. `Run daily 10 law firms in Toronto`) | §5.11 Rule 5 + §5.9 Rule 4 |
+| `Run ads-sales` | **Paid Ads & Funnel Optimization** (`Paid_Ads`): reply scan → due follow-ups → **10 verified active advertisers in a fresh industry + country** → live ad-funnel audit (2-3 quoted money-wasting leaks) → ad-fix outreach → QA → Gmail drafts | §5.11 + §5.9 |
+| `Run seo-sales` | **Local & Technical SEO** (`SEO_Local`): reply scan → due follow-ups → **10 businesses with a quoted search/Maps/GBP visibility gap** → SEO outreach quoting the exact query, city and defect → QA → Gmail drafts | §5.11 + §5.9 |
+| `Run web-sales` | **Website / Landing Page revamp** (`Web_Design`): reply scan → due follow-ups → **10 businesses with quoted on-page defects** (`#` links, Lorem Ipsum, no form, mobile break) → revamp outreach → QA → Gmail drafts | §5.11 + §5.9 |
+| `Run social-sales` | **Social Media & Carousel Content Engine** (`Social_Media`): reply scan → due follow-ups → **10 businesses with a stale or inconsistent public profile and no booking link** → content-engine outreach → QA → Gmail drafts | §5.11 + §5.9 |
+| `Run <service>-sales [Count] [Industry] in [Location]` | Any service command with your exact count, industry and location (e.g. `Run web-sales 10 dental clinics in Bengaluru`, `Run ads-sales 10 medspas in Austin`) | §5.11 Rule 5 + §5.9 Rule 4 |
 | `Run fulfillment [Client_Name]` | Whole client package: template copy → brand bible → SEO/web + landing page → paid ads → 12 captions + 2 blogs + carousel PNGs → brand QA verdict → commit | §5.10 |
 
 ```bash
