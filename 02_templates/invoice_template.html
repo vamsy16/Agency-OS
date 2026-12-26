@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice {{INVOICE_ID}} - {{CLIENT_NAME}}</title>
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --brand: #0f766e;
+      --bg: #f8fafc;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #eef2f7;
+      line-height: 1.4;
+    }
+    .page {
+      max-width: 900px;
+      margin: 24px auto;
+      background: var(--white);
+      padding: 40px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 2px solid var(--brand);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+    .brand h1 {
+      margin: 0 0 6px 0;
+      font-size: 28px;
+      color: var(--brand);
+      letter-spacing: 0.2px;
+    }
+    .brand p, .meta p, .block p { margin: 2px 0; }
+    .muted { color: var(--muted); }
+    .meta {
+      text-align: right;
+      min-width: 260px;
+    }
+    .meta .invoice-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      color: #111827;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #ecfeff;
+      color: #155e75;
+      border: 1px solid #a5f3fc;
+      margin-top: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .block {
+      padding: 18px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .block h3 {
+      margin: 0 0 10px 0;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 24px 0;
+    }
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      background: #f9fafb;
+      border-top: 1px solid var(--line);
+    }
+    .num { text-align: right; white-space: nowrap; }
+    .desc small { color: var(--muted); display: block; margin-top: 4px; }
+    .summary-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 28px;
+    }
+    .summary {
+      width: 100%;
+      max-width: 360px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .summary-row.total {
+      border-bottom: none;
+      border-top: 2px solid var(--ink);
+      margin-top: 8px;
+      padding-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .notes {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      margin-top: 10px;
+    }
+    .notes h3 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      color: #111827;
+    }
+    .notes p, .notes li { color: #374151; font-size: 14px; }
+    .notes ul { margin: 8px 0 0 18px; padding: 0; }
+    .footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .print-note {
+      max-width: 900px;
+      margin: 0 auto 24px auto;
+      padding: 0 8px;
+      color: #475569;
+      font-size: 13px;
+      text-align: center;
+    }
+    @media print {
+      body { background: #fff; }
+      .page {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        max-width: none;
+        padding: 0;
+      }
+      .print-note { display: none; }
+      .block { background: #fcfcfc; }
+      a { color: inherit; text-decoration: none; }
+    }
+    @media (max-width: 700px) {
+      .page { padding: 20px; margin: 0; border: none; }
+      .top, .grid, .notes { grid-template-columns: 1fr; display: grid; }
+      .meta { text-align: left; }
+      .summary-wrap { justify-content: stretch; }
+      .summary { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <div class="brand">
+        <h1>{{AGENCY_NAME}}</h1>
+        <p>{{AGENCY_TAGLINE}}</p>
+        <p class="muted">{{AGENCY_ADDRESS_LINE_1}}</p>
+        <p class="muted">{{AGENCY_ADDRESS_LINE_2}}</p>
+        <p class="muted">{{AGENCY_EMAIL}} | {{AGENCY_PHONE}}</p>
+        <p class="muted">{{AGENCY_WEBSITE}}</p>
+        <p class="muted">GSTIN: {{AGENCY_GSTIN}} | PAN: {{AGENCY_PAN}}</p>
+      </div>
+      <div class="meta">
+        <p class="invoice-title">INVOICE</p>
+        <p><strong>Invoice #:</strong> {{INVOICE_ID}}</p>
+        <p><strong>Issue Date:</strong> {{ISSUE_DATE}}</p>
+        <p><strong>Due Date:</strong> {{DUE_DATE}}</p>
+        <p><strong>Billing Period:</strong> {{BILLING_PERIOD}}</p>
+        <p><strong>Place of Supply:</strong> {{PLACE_OF_SUPPLY}}</p>
+        <span class="badge">{{STATUS}}</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="block">
+        <h3>Bill To</h3>
+        <p><strong>{{CLIENT_NAME}}</strong></p>
+        <p>{{CLIENT_BUSINESS_NAME}}</p>
+        <p class="muted">{{CLIENT_ADDRESS_LINE_1}}</p>
+        <p class="muted">{{CLIENT_ADDRESS_LINE_2}}</p>
+        <p class="muted">{{CLIENT_EMAIL}}</p>
+        <p class="muted">{{CLIENT_PHONE}}</p>
+        <p class="muted">GSTIN: {{CLIENT_GSTIN}}</p>
+      </div>
+      <div class="block">
+        <h3>Service Summary</h3>
+        <p><strong>Package:</strong> {{SERVICE_TIER}}</p>
+        <p><strong>Project:</strong> {{PROJECT_NAME}}</p>
+        <p><strong>Account Manager:</strong> {{ACCOUNT_MANAGER}}</p>
+        <p><strong>Payment Terms:</strong> {{PAYMENT_TERMS}}</p>
+        <p class="muted">{{SERVICE_SUMMARY_NOTE}}</p>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 6%;">#</th>
+          <th style="width: 44%;">Description</th>
+          <th style="width: 10%;" class="num">Qty</th>
+          <th style="width: 20%;" class="num">Unit Price</th>
+          <th style="width: 20%;" class="num">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Repeat <tr> rows as needed -->
+        <tr>
+          <td>1</td>
+          <td class="desc">
+            <strong>{{ITEM_1_NAME}}</strong>
+            <small>{{ITEM_1_DESCRIPTION}}</small>
+          </td>
+          <td class="num">{{ITEM_1_QTY}}</td>
+          <td class="num">{{ITEM_1_UNIT_PRICE}}</td>
+          <td class="num">{{ITEM_1_AMOUNT}}</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="desc">
+            <strong>{{ITEM_2_NAME}}</strong>
+            <small>{{ITEM_2_DESCRIPTION}}</small>
+          </td>
+          <td class="num">{{ITEM_2_QTY}}</td>
+          <td class="num">{{ITEM_2_UNIT_PRICE}}</td>
+          <td class="num">{{ITEM_2_AMOUNT}}</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td class="desc">
+            <strong>{{ITEM_3_NAME}}</strong>
+            <small>{{ITEM_3_DESCRIPTION}}</small>
+          </td>
+          <td class="num">{{ITEM_3_QTY}}</td>
+          <td class="num">{{ITEM_3_UNIT_PRICE}}</td>
+          <td class="num">{{ITEM_3_AMOUNT}}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="summary-wrap">
+      <div class="summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>{{SUBTOTAL}}</span>
+        </div>
+        <div class="summary-row">
+          <span>Discount</span>
+          <span>{{DISCOUNT}}</span>
+        </div>
+        <div class="summary-row">
+          <span>{{TAX_LABEL}} ({{TAX_RATE}})</span>
+          <span>{{TAX_AMOUNT}}</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total Due</span>
+          <span>{{TOTAL}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div>
+        <h3>Payment Instructions</h3>
+        <p>{{PAYMENT_INSTRUCTIONS}}</p>
+        <ul>
+          <li><strong>Bank/UPI:</strong> {{PAYMENT_METHOD_1}}</li>
+          <li><strong>Account/UPI ID:</strong> {{PAYMENT_ACCOUNT_1}}</li>
+          <li><strong>Reference:</strong> {{PAYMENT_REFERENCE}}</li>
+        </ul>
+        <p class="muted" style="margin-top:10px;">Please include the invoice number in the payment reference.</p>
+      </div>
+      <div>
+        <h3>Notes & Terms</h3>
+        <p>{{NOTES}}</p>
+        <ul>
+          <li>Ad spend is billed directly by ad platforms unless stated otherwise.</li>
+          <li>Late payments may pause active campaigns/deliverables.</li>
+          <li>This invoice is generated from the Autonomous Agency OS finance workflow.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>Thank you for your business.</div>
+      <div>{{AGENCY_NAME}} | {{AGENCY_EMAIL}}</div>
+    </div>
+  </div>
+  <div class="print-note">Tip: Use browser Print (Ctrl+P / Cmd+P) and select "Save as PDF" for a client-ready invoice PDF.</div>
+</body>
+</html>

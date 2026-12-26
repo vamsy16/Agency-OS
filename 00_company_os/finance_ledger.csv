@@ -1,0 +1,6 @@
+Date,Invoice_ID,Client_Name,Service_Tier,Amount,Currency,Status,Payment_Method,Notes
+2026-04-01,INV-2026-001,SmileCraft Dental Studio,Starter Growth,18000,INR,Paid,UPI,"April 2026 retainer - SEO + social setup"
+2026-04-01,INV-2026-002,GreenLeaf Ayurveda Clinic,Full-Stack Scale,45000,INR,Paid,Bank Transfer,"April 2026 retainer - SEO + ads + social + landing page"
+2026-04-15,INV-2026-003,NorthEdge B2B SaaS,Custom Enterprise,120000,INR,Pending,Bank Transfer,"April milestone 1 - website redesign + demand gen strategy"
+2026-05-01,INV-2026-004,SmileCraft Dental Studio,Starter Growth,18000,INR,Sent,UPI,"May 2026 retainer - due by 2026-05-07"
+2026-05-01,INV-2026-005,GreenLeaf Ayurveda Clinic,Full-Stack Scale,45000,INR,Overdue,Bank Transfer,"May 2026 retainer - follow-up sent 2026-05-08"

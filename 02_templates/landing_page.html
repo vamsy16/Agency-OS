@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{META_TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}" />
+  <meta property="og:title" content="{{META_TITLE}}" />
+  <meta property="og:description" content="{{META_DESCRIPTION}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{PAGE_URL}}" />
+  <meta name="theme-color" content="{{BRAND_PRIMARY_HEX}}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0f766e',
+              700: '#0f5f5a',
+              900: '#134e4a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+    .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.85); }
+  </style>
+  <!-- Replace JSON-LD with client-specific schema from 02_seo_web.md -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "{{BUSINESS_NAME}}",
+    "description": "{{BUSINESS_DESCRIPTION}}",
+    "telephone": "{{PHONE}}",
+    "email": "{{EMAIL}}",
+    "url": "{{PAGE_URL}}",
+    "areaServed": "{{CITY_OR_SERVICE_AREA}}",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "{{CITY}}",
+      "addressRegion": "{{STATE}}",
+      "addressCountry": "{{COUNTRY}}"
+    }
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <!-- Top bar -->
+  <div class="bg-brand-900 text-white text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>Serving {{CITY_OR_SERVICE_AREA}} | {{TRUST_BADGE}}</p>
+      <a href="tel:{{PHONE}}" class="font-medium hover:text-teal-200">Call: {{PHONE}}</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-2 font-extrabold text-xl text-brand-900">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-600 text-white">★</span>
+          <span>{{BUSINESS_NAME}}</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a href="#services" class="hover:text-brand-700">Services</a>
+          <a href="#proof" class="hover:text-brand-700">Why Us</a>
+          <a href="#faq" class="hover:text-brand-700">FAQ</a>
+          <a href="#contact" class="inline-flex items-center px-4 py-2 rounded-lg bg-brand-600 text-white hover:bg-brand-700">{{PRIMARY_CTA}}</a>
+        </nav>
+        <a href="#contact" class="md:hidden inline-flex items-center px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-semibold">{{PRIMARY_CTA}}</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-slate-50 via-teal-50 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-brand-800 text-sm font-semibold mb-5">
+            <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+            {{LOCATION_BADGE}} 
+          </p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-slate-900">
+            {{HERO_HEADLINE}}
+            <span class="text-brand-600">{{HERO_HIGHLIGHT}}</span>
+          </h1>
+          <p class="mt-6 text-lg text-slate-600 max-w-2xl">
+            {{HERO_SUBHEAD}}
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-4">
+            <a href="#contact" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700 shadow-lg shadow-teal-600/20">
+              {{PRIMARY_CTA}}
+            </a>
+            <a href="tel:{{PHONE}}" class="inline-flex items-center justify-center px-7 py-4 rounded-xl border border-slate-300 bg-white text-slate-800 font-semibold hover:border-brand-600 hover:text-brand-700">
+              Call {{PHONE}}
+            </a>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-600">
+            <span class="flex items-center gap-2"><svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>{{TRUST_POINT_1}}</span>
+            <span class="flex items-center gap-2"><svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>{{TRUST_POINT_2}}</span>
+            <span class="flex items-center gap-2"><svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>{{TRUST_POINT_3}}</span>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <p class="text-sm font-semibold text-brand-700">Quick Enquiry</p>
+                <h2 class="text-2xl font-bold text-slate-900">Get a free consultation</h2>
+              </div>
+              <div class="hidden sm:flex w-12 h-12 rounded-full bg-teal-100 text-brand-700 items-center justify-center font-bold">★</div>
+            </div>
+            <form id="lead-form" class="space-y-4" action="{{FORM_ACTION}}" method="POST">
+              <div>
+                <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Full name</label>
+                <input id="name" name="name" type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="Your name" />
+              </div>
+              <div>
+                <label for="phone" class="block text-sm font-medium text-slate-700 mb-1">Phone number</label>
+                <input id="phone" name="phone" type="tel" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="+91 XXXXX XXXXX" />
+              </div>
+              <div>
+                <label for="service" class="block text-sm font-medium text-slate-700 mb-1">Service needed</label>
+                <select id="service" name="service" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                  <option>{{SERVICE_1}}</option>
+                  <option>{{SERVICE_2}}</option>
+                  <option>{{SERVICE_3}}</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium text-slate-700 mb-1">Message (optional)</label>
+                <textarea id="message" name="message" rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="Tell us what you need"></textarea>
+              </div>
+              <button type="submit" class="w-full px-6 py-4 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700 shadow-lg shadow-teal-600/20">
+                {{FORM_CTA}}
+              </button>
+              <p class="text-xs text-slate-500 text-center">By submitting, you agree to be contacted about your enquiry. No spam.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pain Points -->
+  <section class="py-20 bg-white" id="pain-points">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-brand-700 font-semibold mb-3">The problem</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">{{PAIN_SECTION_HEADLINE}}</h2>
+        <p class="mt-4 text-lg text-slate-600">{{PAIN_SECTION_SUBHEAD}}</p>
+      </div>
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">{{PAIN_1_TITLE}}</h3>
+          <p class="mt-2 text-slate-600">{{PAIN_1_TEXT}}</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">{{PAIN_2_TITLE}}</h3>
+          <p class="mt-2 text-slate-600">{{PAIN_2_TEXT}}</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">{{PAIN_3_TITLE}}</h3>
+          <p class="mt-2 text-slate-600">{{PAIN_3_TEXT}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="py-20 bg-slate-50" id="services">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <p class="text-brand-700 font-semibold mb-3">Our services</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">{{SERVICES_HEADLINE}}</h2>
+        <p class="mt-4 text-lg text-slate-600">{{SERVICES_SUBHEAD}}</p>
+      </div>
+      <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-brand-600 font-bold text-sm mb-2">01</div>
+          <h3 class="text-xl font-bold text-slate-900">{{SERVICE_1}}</h3>
+          <p class="mt-2 text-slate-600">{{SERVICE_1_DESC}}</p>
+        </div>
+        <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-brand-600 font-bold text-sm mb-2">02</div>
+          <h3 class="text-xl font-bold text-slate-900">{{SERVICE_2}}</h3>
+          <p class="mt-2 text-slate-600">{{SERVICE_2_DESC}}</p>
+        </div>
+        <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-brand-600 font-bold text-sm mb-2">03</div>
+          <h3 class="text-xl font-bold text-slate-900">{{SERVICE_3}}</h3>
+          <p class="mt-2 text-slate-600">{{SERVICE_3_DESC}}</p>
+        </div>
+      </div>
+      <div class="mt-10 text-center">
+        <a href="#contact" class="inline-flex items-center px-7 py-4 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700">{{PRIMARY_CTA}}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Proof -->
+  <section class="py-20 bg-white" id="proof">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <p class="text-brand-700 font-semibold mb-3">Why choose us</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">{{PROOF_HEADLINE}}</h2>
+          <p class="mt-4 text-lg text-slate-600">{{PROOF_SUBHEAD}}</p>
+          <div class="mt-8 grid grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-teal-50 border border-teal-100">
+              <div class="text-3xl font-extrabold text-brand-700">{{STAT_1_VALUE}}</div>
+              <div class="text-sm text-slate-600 mt-1">{{STAT_1_LABEL}}</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-teal-50 border border-teal-100">
+              <div class="text-3xl font-extrabold text-brand-700">{{STAT_2_VALUE}}</div>
+              <div class="text-sm text-slate-600 mt-1">{{STAT_2_LABEL}}</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-teal-50 border border-teal-100">
+              <div class="text-3xl font-extrabold text-brand-700">{{STAT_3_VALUE}}</div>
+              <div class="text-sm text-slate-600 mt-1">{{STAT_3_LABEL}}</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-teal-50 border border-teal-100">
+              <div class="text-3xl font-extrabold text-brand-700">{{STAT_4_VALUE}}</div>
+              <div class="text-sm text-slate-600 mt-1">{{STAT_4_LABEL}}</div>
+            </div>
+          </div>
+          <p class="mt-4 text-xs text-slate-500">*Replace stats with verified client data before publishing.</p>
+        </div>
+        <div class="space-y-5">
+          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50">
+            <div class="flex items-center gap-1 text-amber-500 mb-3" aria-label="5 star rating">★★★★★</div>
+            <p class="text-slate-700">"{{TESTIMONIAL_1}}"</p>
+            <p class="mt-4 text-sm font-semibold text-slate-900">{{TESTIMONIAL_1_AUTHOR}}</p>
+            <p class="text-xs text-slate-500">{{TESTIMONIAL_1_META}}</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50">
+            <div class="flex items-center gap-1 text-amber-500 mb-3" aria-label="5 star rating">★★★★★</div>
+            <p class="text-slate-700">"{{TESTIMONIAL_2}}"</p>
+            <p class="mt-4 text-sm font-semibold text-slate-900">{{TESTIMONIAL_2_AUTHOR}}</p>
+            <p class="text-xs text-slate-500">{{TESTIMONIAL_2_META}}</p>
+          </div>
+          <p class="text-xs text-slate-500">Use only verified testimonials. If unavailable, replace with real case-study highlights or process proof.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 bg-slate-50" id="faq">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <p class="text-brand-700 font-semibold mb-3">FAQ</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Questions people ask before getting started</h2>
+      </div>
+      <div class="space-y-4">
+        <details class="group bg-white rounded-2xl border border-slate-200 p-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-slate-900">
+            {{FAQ_1_Q}}
+            <span class="ml-4 text-brand-600 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-4 text-slate-600">{{FAQ_1_A}}</p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-slate-200 p-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-slate-900">
+            {{FAQ_2_Q}}
+            <span class="ml-4 text-brand-600 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-4 text-slate-600">{{FAQ_2_A}}</p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-slate-200 p-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-slate-900">
+            {{FAQ_3_Q}}
+            <span class="ml-4 text-brand-600 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-4 text-slate-600">{{FAQ_3_A}}</p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-slate-200 p-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-slate-900">
+            {{FAQ_4_Q}}
+            <span class="ml-4 text-brand-600 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-4 text-slate-600">{{FAQ_4_A}}</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Form / Final CTA -->
+  <section class="py-20 bg-brand-900 text-white" id="contact">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-teal-200 font-semibold mb-3">Ready to get started?</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold">{{FINAL_CTA_HEADLINE}}</h2>
+          <p class="mt-4 text-teal-50/90 text-lg">{{FINAL_CTA_SUBHEAD}}</p>
+          <div class="mt-8 space-y-4 text-teal-50">
+            <p><strong>Phone:</strong> <a href="tel:{{PHONE}}" class="underline decoration-teal-300/50 hover:text-white">{{PHONE}}</a></p>
+            <p><strong>Email:</strong> <a href="mailto:{{EMAIL}}" class="underline decoration-teal-300/50 hover:text-white">{{EMAIL}}</a></p>
+            <p><strong>Location:</strong> {{ADDRESS}}</p>
+            <p><strong>Hours:</strong> {{BUSINESS_HOURS}}</p>
+          </div>
+        </div>
+        <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+          <h3 class="text-2xl font-bold text-slate-900">Book your next step</h3>
+          <p class="mt-2 text-slate-600">Fill in the form and we'll get back within {{RESPONSE_TIME}}.</p>
+          <form class="mt-6 space-y-4" action="{{FORM_ACTION}}" method="POST">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="name2" class="block text-sm font-medium text-slate-700 mb-1">Name</label>
+                <input id="name2" name="name" type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label for="phone2" class="block text-sm font-medium text-slate-700 mb-1">Phone</label>
+                <input id="phone2" name="phone" type="tel" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+            <div>
+              <label for="email2" class="block text-sm font-medium text-slate-700 mb-1">Email (optional)</label>
+              <input id="email2" name="email" type="email" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label for="need" class="block text-sm font-medium text-slate-700 mb-1">What do you need help with?</label>
+              <textarea id="need" name="need" rows="4" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+            </div>
+            <button type="submit" class="w-full px-6 py-4 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700">{{FORM_CTA}}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-300 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between gap-6">
+        <div>
+          <div class="font-extrabold text-white text-lg">{{BUSINESS_NAME}}</div>
+          <p class="mt-2 text-sm text-slate-400 max-w-md">{{BUSINESS_DESCRIPTION}}</p>
+        </div>
+        <div class="text-sm space-y-2">
+          <p><a href="tel:{{PHONE}}" class="hover:text-white">{{PHONE}}</a></p>
+          <p><a href="mailto:{{EMAIL}}" class="hover:text-white">{{EMAIL}}</a></p>
+          <p>{{ADDRESS}}</p>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+        <p>© {{YEAR}} {{BUSINESS_NAME}}. All rights reserved.</p>
+        <p>Built with Autonomous Agency OS landing template.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

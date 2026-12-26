@@ -1,0 +1,101 @@
+{
+  "carousel_name": "dental_myths_indiranagar",
+  "slides": [
+    {
+      "title": "3 Dental Myths That Keep People in Pain",
+      "subtitle": "A quick guide from SmileCraft Dental Studio, Indiranagar.",
+      "bullets": [
+        "Myth-busting for busy Bengaluru professionals",
+        "Simple signs you shouldn't ignore",
+        "Know when to book a consultation"
+      ],
+      "slide_number": 1,
+      "total_slides": 5,
+      "brand_colors": {
+        "primary": "#0F766E",
+        "secondary": "#134E4A",
+        "accent": "#F59E0B",
+        "text": "#1F2937",
+        "background": "#F8FAFC"
+      },
+      "handle": "@smilecraftdental"
+    },
+    {
+      "title": "Myth #1: \"If it stops hurting, it's fine\"",
+      "subtitle": "Pain can fade, but the problem may not.",
+      "bullets": [
+        "Tooth sensitivity can signal decay or gum issues",
+        "Early checks are usually simpler than delayed treatment",
+        "A quick consultation gives you a clear plan"
+      ],
+      "slide_number": 2,
+      "total_slides": 5,
+      "brand_colors": {
+        "primary": "#0F766E",
+        "secondary": "#134E4A",
+        "accent": "#F59E0B",
+        "text": "#1F2937",
+        "background": "#F8FAFC"
+      },
+      "handle": "@smilecraftdental"
+    },
+    {
+      "title": "Myth #2: \"Dental visits are always scary\"",
+      "subtitle": "The right clinic makes all the difference.",
+      "bullets": [
+        "Gentle care starts with listening and explaining options",
+        "Modern tools can make treatment more comfortable",
+        "You deserve a calm, no-pressure experience"
+      ],
+      "slide_number": 3,
+      "total_slides": 5,
+      "brand_colors": {
+        "primary": "#0F766E",
+        "secondary": "#134E4A",
+        "accent": "#F59E0B",
+        "text": "#1F2937",
+        "background": "#F8FAFC"
+      },
+      "handle": "@smilecraftdental"
+    },
+    {
+      "title": "Myth #3: \"I should only go when there's a problem\"",
+      "subtitle": "Preventive care saves time, money, and stress.",
+      "bullets": [
+        "Routine checkups catch small issues early",
+        "Professional cleaning supports gum health",
+        "A simple plan keeps your smile on track"
+      ],
+      "slide_number": 4,
+      "total_slides": 5,
+      "brand_colors": {
+        "primary": "#0F766E",
+        "secondary": "#134E4A",
+        "accent": "#F59E0B",
+        "text": "#1F2937",
+        "background": "#F8FAFC"
+      },
+      "handle": "@smilecraftdental"
+    },
+    {
+      "title": "Ready for a Clear, Comfortable Dental Plan?",
+      "subtitle": "Book your free 10-minute consultation in Indiranagar.",
+      "bullets": [
+        "Friendly team and modern clinic",
+        "Transparent guidance before treatment",
+        "Call/WhatsApp: +91-98765-43210"
+      ],
+      "slide_number": 5,
+      "total_slides": 5,
+      "brand_colors": {
+        "primary": "#0F766E",
+        "secondary": "#134E4A",
+        "accent": "#F59E0B",
+        "text": "#1F2937",
+        "background": "#F8FAFC"
+      },
+      "handle": "@smilecraftdental",
+      "cta": "DM 'SMILE' to book"
+    }
+  ]
+}

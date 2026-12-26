@@ -1,0 +1,223 @@
+# AGENTS.md — Autonomous Agency OS Master Operating Manual
+
+**Repository:** `autonomous-agency-os`  
+**Purpose:** A production-ready, file-based operating system for a 100% AI-run digital marketing agency.  
+**Designed for:** GitHub storage + Arena.ai Agent Mode execution.  
+**Last updated:** 2026-05-10
+
+This document is the master routing manual. Any agent (human or AI) working in this repo must read this file first, then load the relevant role prompt from `00_company_os/prompts/`.
+
+---
+
+## 1. Mission & Operating Model
+
+Autonomous Agency OS runs a digital marketing agency as a coordinated team of 12 AI agents organized across 4 departments. The system is **file-first**: every handoff is a readable file (Markdown, CSV, HTML, JSON, PNG) stored in this repository so work is auditable, versionable, and easy to hand off between agents.
+
+**Core services:** SEO, social media, paid ads (Meta/Google), web/landing page design, reporting, client success, and finance ops.  
+**Source of truth:** Files in this repo. If it is not in a file, it does not exist.
+
+---
+
+## 2. Department & Agent Map (12 Agents)
+
+### Department A — Executive / Ops
+| # | Agent | Prompt | Primary Responsibility | Key Outputs |
+|---|---|---|---|---|
+| 01 | CEO & Operations Orchestrator | `00_company_os/prompts/01_ceo_ops.md` | Break goals into tasks, select agent sequence, enforce handoffs | `00_company_os/execution_plan.md`, task assignments |
+| 02 | Project & SOP Manager | `00_company_os/prompts/02_project_manager.md` | Track deadlines, maintain checklists/status logs, flag blockers | `00_company_os/project_status.md`, checklist updates |
+| 03 | Brand QA & Compliance Inspector | `00_company_os/prompts/03_brand_qa.md` | Audit copy/code/visuals/ads against brand bible and platform policies before approval | `03_clients/<client>/05_qa_report.md` |
+
+### Department B — Sales / Legal
+| # | Agent | Prompt | Primary Responsibility | Key Outputs |
+|---|---|---|---|---|
+| 04 | Lead Scout & Market Researcher | `00_company_os/prompts/04_lead_scout.md` | Find niche/city leads with SEO/web/ad leaks using web research | `01_sales_pipeline/leads_tracker.csv` (updated rows) |
+| 05 | Outreach & Sales Closer | `00_company_os/prompts/05_sales_closer.md` | Write personalized outreach, follow-ups, and discovery call objection scripts | `01_sales_pipeline/outreach_drafts/<lead_id>_<business>.md` |
+| 06 | Proposal & Contract Generator | `00_company_os/prompts/06_legal_proposals.md` | Draft SOWs, SLAs, NDAs, service agreements | `01_sales_pipeline/proposals/<client>_proposal.md` (+ contract files) |
+
+### Department C — Delivery / Production
+| # | Agent | Prompt | Primary Responsibility | Key Outputs |
+|---|---|---|---|---|
+| 07 | Account Strategist & Onboarding Lead | `00_company_os/prompts/07_account_strategist.md` | Turn intake notes into brand bible + 30-day plan | `03_clients/<client>/01_brand_bible.md`, `03_clients/<client>/04_content_calendar.md` (plan section) |
+| 08 | SEO & Web Architect | `00_company_os/prompts/08_seo_web.md` | Keywords, meta tags, JSON-LD schema, GBP posts, Tailwind landing pages | `03_clients/<client>/02_seo_web.md`, landing page HTML in `assets/` |
+| 09 | Paid Ads Media Buyer | `00_company_os/prompts/09_paid_ads.md` | Meta/Google campaign structures, angles, copy, creative briefs | `03_clients/<client>/03_paid_ads.md` |
+| 10 | Creative, Carousel & Video Factory | `00_company_os/prompts/10_creative_factory.md` | Social captions, blogs, carousel JSON, render PNGs via script | `03_clients/<client>/04_content_calendar.md`, `assets/carousel_*.json/png` |
+
+### Department D — Finance / Success
+| # | Agent | Prompt | Primary Responsibility | Key Outputs |
+|---|---|---|---|---|
+| 11 | Client Support & Retention Officer | `00_company_os/prompts/11_client_success.md` | Client replies, monthly ROI reports from metrics, upsell suggestions | `03_clients/<client>/06_monthly_report.md`, reply drafts |
+| 12 | Finance, Invoicing & Tax Bookkeeper | `00_company_os/prompts/12_finance_tax.md` | Update ledger, generate HTML invoices, summarize MRR/expenses | `00_company_os/finance_ledger.csv`, `01_sales_pipeline/proposals/<invoice>.html` or `03_clients/<client>/assets/` |
+
+---
+
+## 3. Repository Structure (Canonical)
+
+```text
+autonomous-agency-os/
+├── AGENTS.md                          # This file (master routing manual)
+├── README.md                          # Quick start
+├── .gitignore
+├── 00_company_os/
+│   ├── packages_pricing.md            # Tier definitions (source for proposals/invoices)
+│   ├── finance_ledger.csv             # Finance source of truth
+│   ├── execution_plan.md              # Created by CEO Ops per initiative (when needed)
+│   ├── project_status.md              # Created/updated by Project Manager
+│   └── prompts/
+│       ├── 01_ceo_ops.md
+│       ├── 02_project_manager.md
+│       ├── 03_brand_qa.md
+│       ├── 04_lead_scout.md
+│       ├── 05_sales_closer.md
+│       ├── 06_legal_proposals.md
+│       ├── 07_account_strategist.md
+│       ├── 08_seo_web.md
+│       ├── 09_paid_ads.md
+│       ├── 10_creative_factory.md
+│       ├── 11_client_success.md
+│       └── 12_finance_tax.md
+├── 01_sales_pipeline/
+│   ├── leads_tracker.csv              # Lead Scout writes/updates; Sales reads
+│   ├── outreach_drafts/               # Sales Closer outputs
+│   └── proposals/                     # Proposals, contracts, invoices
+├── 02_templates/
+│   ├── carousel_generator.py          # Pillow script: JSON -> 1080x1350 PNG slides
+│   ├── invoice_template.html          # Printable invoice template
+│   ├── landing_page.html              # Tailwind landing page template
+│   └── requirements.txt
+└── 03_clients/
+    ├── _template_client/              # Blueprint for every new client
+    │   ├── 01_brand_bible.md
+    │   ├── 02_seo_web.md
+    │   ├── 03_paid_ads.md
+    │   ├── 04_content_calendar.md
+    │   ├── 05_qa_report.md
+    │   ├── 06_monthly_report.md
+    │   └── assets/.gitkeep
+    └── demo_dental_clinic/            # Pre-filled demo client (SmileCraft Dental Studio)
+        └── (same structure as template)
+```
+
+### File naming conventions
+- Client folders: `03_clients/<snake_case_client_name>/` (e.g., `demo_dental_clinic`).
+- Outreach drafts: `01_sales_pipeline/outreach_drafts/<Lead_ID>_<business_slug>.md`.
+- Proposals: `01_sales_pipeline/proposals/<client_slug>_proposal_<YYYY-MM-DD>.md`.
+- Contracts: `01_sales_pipeline/proposals/<client_slug>_<document_type>_<YYYY-MM-DD>.md`.
+- Invoices: `01_sales_pipeline/proposals/<Invoice_ID>_<client_slug>.html` (or in client assets when client-specific).
+- Carousel assets: `03_clients/<client>/assets/carousel_<topic_slug>.json` and generated PNGs alongside it.
+
+---
+
+## 4. Input-to-Output Handoff Rules
+
+This is the contract between agents. An agent must not start until its required inputs exist (or are explicitly provided in the task).
+
+| Trigger / Goal | Agent | Required Inputs | Output(s) | Next Agent |
+|---|---|---|---|---|
+| New growth goal / client request | 01 CEO Ops | User goal, `00_company_os/packages_pricing.md`, relevant client/pipeline files | `00_company_os/execution_plan.md` | 02 Project Manager |
+| Plan approved | 02 Project Manager | `execution_plan.md` | `00_company_os/project_status.md` (checklist, owners, due dates) | Assigned execution agents |
+| Find new leads in niche+city | 04 Lead Scout | Niche, city, offer; web research results | Updated `01_sales_pipeline/leads_tracker.csv` (new/updated rows) | 05 Sales Closer |
+| Contact a lead | 05 Sales Closer | `leads_tracker.csv` row, `packages_pricing.md`, brand voice | `01_sales_pipeline/outreach_drafts/<lead>.md`; update lead status in CSV | 06 Legal Proposals (on positive reply) |
+| Lead asks for proposal | 06 Legal Proposals | Outreach context, `packages_pricing.md`, client requirements | Proposal/SOW/SLA/NDA in `01_sales_pipeline/proposals/` | 07 Account Strategist (after signing) |
+| New client onboarding | 07 Account Strategist | Signed scope, intake notes, discovery call notes | `03_clients/<client>/01_brand_bible.md`, 30-day plan in `04_content_calendar.md` | 08/09/10 (parallel where possible) |
+| SEO/web deliverable needed | 08 SEO Web | `01_brand_bible.md`, website/access notes | `03_clients/<client>/02_seo_web.md`, landing page in `assets/` | 03 Brand QA |
+| Ads deliverable needed | 09 Paid Ads | `01_brand_bible.md`, offer, landing page/URL, budget | `03_clients/<client>/03_paid_ads.md` | 03 Brand QA |
+| Content/carousel needed | 10 Creative Factory | `01_brand_bible.md`, `04_content_calendar.md`, campaign angle | Updated `04_content_calendar.md`, carousel JSON + PNGs in `assets/` | 03 Brand QA |
+| Any deliverable ready for client | 03 Brand QA | Deliverable file(s) + `01_brand_bible.md` + relevant policy checklist | `03_clients/<client>/05_qa_report.md` (PASS/FAIL + fixes) | Original creator (if FAIL) or 02 PM (if PASS) |
+| Client message / monthly review | 11 Client Success | Client message or metrics CSVs/exports, `01_brand_bible.md`, prior reports | Reply draft, `03_clients/<client>/06_monthly_report.md`, upsell notes | 02 PM / 12 Finance (if upsell accepted) |
+| Invoice/payment/MRR update | 12 Finance Tax | Deal terms, `packages_pricing.md`, `finance_ledger.csv` | Updated `finance_ledger.csv`, invoice HTML | 02 PM / 11 Client Success |
+
+### Handoff rules (non-negotiable)
+1. **Read before write.** Always read the required input files before producing an output.
+2. **Never overwrite blindly.** When updating a CSV or report, preserve existing rows/history; append or update the specific row/section.
+3. **Single source of truth.** Prices come from `00_company_os/packages_pricing.md`. Brand rules come from `03_clients/<client>/01_brand_bible.md`. Lead status comes from `01_sales_pipeline/leads_tracker.csv`.
+4. **Status transparency.** After completing a task, update `00_company_os/project_status.md` (or instruct the Project Manager to do so) with status, output path, and blockers.
+5. **QA gate.** No client-facing deliverable is "final" until `03_brand_qa.md` has been run and the QA report shows PASS (or PASS WITH NOTES and notes are resolved).
+6. **File-first outputs.** Every deliverable must be saved to its defined path. Do not leave important work only in chat.
+7. **Deterministic naming.** Use the naming conventions in Section 3 so other agents can locate files.
+
+---
+
+## 5. Critical Execution Rules for Arena.ai Agent Mode
+
+These rules are mandatory when running this repo in Arena.ai Agent Mode.
+
+### 5.1 Research & browsing
+- **Always use Arena.ai's native web search/browse tools** to research leads, competitors, SERPs, ad libraries, platform policies, pricing benchmarks, and local business details.
+- **Do not run outbound network requests inside Python scripts.** Python scripts in this repo must be local/offline utilities (file reading, image rendering, templating). No `requests`, no scraping, no API calls inside scripts.
+- When research is performed, summarize the findings in the output Markdown/CSV (include source URLs) so the result is auditable.
+
+### 5.2 File operations
+- Read the relevant prompt file from `00_company_os/prompts/` before acting as that agent.
+- Write outputs to the exact paths specified by the prompt/this manual.
+- For CSV updates, preserve headers and existing rows. Use consistent date format `YYYY-MM-DD`.
+- For Markdown deliverables, include a metadata header (Date, Agent, Client/Lead, Status, Version).
+
+### 5.3 QA gate (mandatory)
+- **Always run `03_brand_qa.md` before finalizing any client-facing deliverable.** This includes: outreach messages, proposals/contracts, landing pages, ad copy/creative briefs, social posts/carousels/blogs, reports, and invoices.
+- The QA agent must produce/update `03_clients/<client>/05_qa_report.md` (or a sales QA note in the proposal/outreach file when no client folder exists yet).
+- If QA fails, return to the producing agent with explicit fixes. Do not mark the task complete.
+
+### 5.4 Python/script execution
+- Only run local scripts that are part of this repo (e.g., `02_templates/carousel_generator.py`).
+- Install dependencies from `02_templates/requirements.txt` when needed.
+- Verify script outputs exist after running (e.g., PNG files created).
+- Do not embed secrets, API keys, or client credentials in scripts or committed files.
+
+### 5.5 Safety, compliance, and truthfulness
+- Never fabricate metrics, reviews, certifications, client testimonials, or competitor data. If unknown, mark as `TBD` and list as an input needed.
+- Follow platform policies (Meta Ads, Google Ads, email/WhatsApp outreach norms). Avoid disallowed claims (guaranteed rankings, guaranteed income, misleading health/finance claims).
+- Keep PII minimal in committed files. Use business contact details only when necessary for outreach; do not store sensitive personal data.
+- Clearly label assumptions and fields that require client confirmation (e.g., `[CONFIRM: business hours]`) — but do not leave deliverables as unfinished stubs.
+
+### 5.6 Recommended execution sequences
+
+**A. New lead generation sprint (Sales)**
+1. `01_ceo_ops.md` (define niche/city/offer)  
+2. `04_lead_scout.md` (research + update leads_tracker.csv)  
+3. `05_sales_closer.md` (draft outreach)  
+4. `03_brand_qa.md` (QA outreach tone/claims)  
+5. `02_project_manager.md` (log status/next follow-ups)
+
+**B. New client onboarding (Delivery)**
+1. `01_ceo_ops.md`  
+2. `07_account_strategist.md` (brand bible + 30-day plan)  
+3. `08_seo_web.md` and/or `09_paid_ads.md` and/or `10_creative_factory.md`  
+4. `03_brand_qa.md` (mandatory)  
+5. `02_project_manager.md` (handoff/status)
+
+**C. Monthly client reporting (Success/Finance)**
+1. `11_client_success.md` (metrics -> monthly ROI report + upsell)  
+2. `12_finance_tax.md` (invoice/ledger/MRR update)  
+3. `03_brand_qa.md` (review client-facing report/invoice)  
+4. `02_project_manager.md` (close loop)
+
+---
+
+## 6. Definition of Done
+
+A task is done only when:
+- [ ] Required inputs were read.
+- [ ] Output file(s) were created/updated at the correct path.
+- [ ] Output follows the relevant prompt's format and rules.
+- [ ] QA was run for client-facing work and PASS was recorded.
+- [ ] `project_status.md` (or equivalent tracker) reflects the final status.
+- [ ] No secrets/PII were added unnecessarily.
+- [ ] Any assumptions/TBD items are explicitly listed.
+
+---
+
+## 7. Quick Commands
+
+```bash
+# Install template script dependency
+pip install -r 02_templates/requirements.txt
+
+# Generate sample carousel PNGs
+python 02_templates/carousel_generator.py --sample
+
+# Generate carousel PNGs from a JSON file
+python 02_templates/carousel_generator.py --input 03_clients/demo_dental_clinic/assets/carousel_sample.json --output 03_clients/demo_dental_clinic/assets
+```
+
+For Arena.ai Agent Mode, instruct the agent with:  
+`Read AGENTS.md, then act as <agent name> using 00_company_os/prompts/<file>.md. Use native web search/browse for research. Run 03_brand_qa.md before finalizing deliverables. Save outputs to the specified paths.`
